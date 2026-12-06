@@ -1,68 +1,5 @@
 [
   {
-    "id": 6759777817,
-    "name": "Copin",
-    "subtitle": "コピン テキストストック",
-    "fullName": "Copin コピン テキストストック",
-    "platform": "iPhone / Mac",
-    "isMac": false,
-    "price": "無料（アプリ内課金あり）",
-    "genre": "仕事効率化",
-    "released": "2026-03-14",
-    "url": "https://apps.apple.com/jp/app/copin-%E3%82%B3%E3%83%94%E3%83%B3-%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF/id6759777817",
-    "icon": "assets/icons/6759777817.webp",
-    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e2/89/d9/e289d9d4-74ef-8a92-2887-da5f30e00ae7/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-    "problem": "AIの回答をコピーして、次のチャットに運ぶだけで手が止まる",
-    "summary": "コピーしたテキストをカードにしてストックするアプリ。コピーしてCopinに戻るだけで自動で取り込みます。",
-    "highlights": [
-      "AIチャット特有の余白もきれいに整形",
-      "BOXで分けて散らからない",
-      "削除や移動もひとつ前に戻せる"
-    ]
-  },
-  {
-    "id": 6805932115,
-    "name": "Calppy",
-    "subtitle": "式が残る電卓",
-    "fullName": "Calppy 式が残る電卓",
-    "platform": "iPhone",
-    "isMac": false,
-    "price": "無料（アプリ内課金あり）",
-    "genre": "ユーティリティ",
-    "released": "2026-09-04",
-    "url": "https://apps.apple.com/jp/app/calppy-%E5%BC%8F%E3%81%8C%E6%AE%8B%E3%82%8B%E9%9B%BB%E5%8D%93/id6805932115",
-    "icon": "assets/icons/6805932115.webp",
-    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cc/63/d9/cc63d9ce-02dd-5cf5-0fba-e2f971ab4028/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
-    "problem": "さっき計算した数字を、もう一度打ち直している",
-    "summary": "計算した数字が残る電卓。履歴の数字をタップすれば、そのまま次の計算に使えます。",
-    "highlights": [
-      "＝を押す前から答えが見える",
-      "買い物しながら計算、予算までの残りも",
-      "キーを押すとねこの肉球"
-    ]
-  },
-  {
-    "id": 6786477106,
-    "name": "今だけ壁紙",
-    "subtitle": "NowWall",
-    "fullName": "今だけ壁紙",
-    "platform": "Mac",
-    "isMac": true,
-    "price": "¥500",
-    "genre": "ユーティリティ",
-    "released": "2026-07-28",
-    "url": "https://apps.apple.com/jp/app/%E4%BB%8A%E3%81%A0%E3%81%91%E5%A3%81%E7%B4%99/id6786477106?mt=12",
-    "icon": "assets/icons/6786477106.webp",
-    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/90/7c/2c907ca1-d0a4-c758-b8a7-ab00492026e7/AppIcon-0-0-85-220-0-5-0-2x.png/512x512bb.png",
-    "problem": "画面を見られる一瞬だけ、壁紙を隠したい",
-    "summary": "好きな壁紙を、今だけ。フタを閉じればいつものデスクトップに戻ります。システムの壁紙設定は一切変更しません。",
-    "highlights": [
-      "画面ロック・スリープで自動的に非表示",
-      "お気に入りを5枚まで登録して切り替え",
-      "メニューバーからワンクリック"
-    ]
-  },
-  {
     "id": 6839259859,
     "name": "でんきの小箱",
     "subtitle": "部品から学ぶ電子工作",
@@ -126,6 +63,48 @@
     ]
   },
   {
+    "id": 6805932115,
+    "name": "Calppy",
+    "subtitle": "式が残る電卓",
+    "fullName": "Calppy 式が残る電卓",
+    "platform": "iPhone",
+    "isMac": false,
+    "price": "無料",
+    "genre": "ユーティリティ",
+    "released": "2026-09-04",
+    "url": "https://apps.apple.com/jp/app/calppy-%E5%BC%8F%E3%81%8C%E6%AE%8B%E3%82%8B%E9%9B%BB%E5%8D%93/id6805932115",
+    "icon": "assets/icons/6805932115.webp",
+    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cc/63/d9/cc63d9ce-02dd-5cf5-0fba-e2f971ab4028/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "problem": "さっき計算した数字を、もう一度打ち直している",
+    "summary": "計算した数字が残る電卓。履歴の数字をタップすれば、そのまま次の計算に使えます。",
+    "highlights": [
+      "＝を押す前から答えが見える",
+      "買い物しながら計算、予算までの残りも",
+      "キーを押すとねこの肉球"
+    ]
+  },
+  {
+    "id": 6786477106,
+    "name": "今だけ壁紙",
+    "subtitle": "NowWall",
+    "fullName": "今だけ壁紙",
+    "platform": "Mac",
+    "isMac": true,
+    "price": "¥500",
+    "genre": "ユーティリティ",
+    "released": "2026-07-28",
+    "url": "https://apps.apple.com/jp/app/%E4%BB%8A%E3%81%A0%E3%81%91%E5%A3%81%E7%B4%99/id6786477106?mt=12",
+    "icon": "assets/icons/6786477106.webp",
+    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/90/7c/2c907ca1-d0a4-c758-b8a7-ab00492026e7/AppIcon-0-0-85-220-0-5-0-2x.png/512x512bb.png",
+    "problem": "画面を見られる一瞬だけ、壁紙を隠したい",
+    "summary": "好きな壁紙を、今だけ。フタを閉じればいつものデスクトップに戻ります。システムの壁紙設定は一切変更しません。",
+    "highlights": [
+      "画面ロック・スリープで自動的に非表示",
+      "お気に入りを5枚まで登録して切り替え",
+      "メニューバーからワンクリック"
+    ]
+  },
+  {
     "id": 6766397787,
     "name": "エビカニ",
     "subtitle": "EbiKani 文字なし反応ゲーム",
@@ -153,7 +132,7 @@
     "fullName": "SakuSen",
     "platform": "iPhone",
     "isMac": false,
-    "price": "無料（アプリ内課金あり）",
+    "price": "無料",
     "genre": "写真/ビデオ",
     "released": "2026-04-22",
     "url": "https://apps.apple.com/jp/app/sakusen/id6762540919",
@@ -165,6 +144,27 @@
       "複数の書き出しサイズに対応",
       "シーンごとにテキストを編集",
       "App StoreプレビューやSNS投稿用の動画作成"
+    ]
+  },
+  {
+    "id": 6759777817,
+    "name": "Copin",
+    "subtitle": "コピン テキストストック",
+    "fullName": "Copin コピン テキストストック",
+    "platform": "iPhone / Mac",
+    "isMac": false,
+    "price": "無料",
+    "genre": "仕事効率化",
+    "released": "2026-03-14",
+    "url": "https://apps.apple.com/jp/app/copin-%E3%82%B3%E3%83%94%E3%83%B3-%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF/id6759777817",
+    "icon": "assets/icons/6759777817.webp",
+    "iconLarge": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e2/89/d9/e289d9d4-74ef-8a92-2887-da5f30e00ae7/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+    "problem": "AIの回答をコピーして、次のチャットに運ぶだけで手が止まる",
+    "summary": "コピーしたテキストをカードにしてストックするアプリ。コピーしてCopinに戻るだけで自動で取り込みます。",
+    "highlights": [
+      "AIチャット特有の余白もきれいに整形",
+      "BOXで分けて散らからない",
+      "削除や移動もひとつ前に戻せる"
     ]
   }
 ]

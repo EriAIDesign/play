@@ -1,8 +1,5 @@
 import { initPlayground } from './playground.js';
 import { initClinic } from './clinic.js';
-import { appFields, initI18n, onLang, t } from './i18n.js';
-
-initI18n();
 
 const apps = JSON.parse(document.getElementById('apps-data').textContent);
 const byId = new Map(apps.map((a) => [String(a.id), a]));
@@ -22,30 +19,25 @@ const sheet = {
   link: document.getElementById('sheet-link'),
 };
 let returnFocus = null;
-let openAppId = null;
-
-function paintSheet(app) {
-  const fields = appFields(app);
-  sheet.icon.src = app.icon;
-  sheet.icon.alt = fields.iconAlt;
-  const glow = returnFocus?.style?.getPropertyValue?.('--glow');
-  if (glow) sheet.icon.style.setProperty('--glow', glow);
-  sheet.name.textContent = app.name;
-  sheet.subtitle.textContent = fields.subtitle;
-  sheet.problem.textContent = fields.problem;
-  sheet.summary.textContent = fields.summary;
-  sheet.highlights.replaceChildren(...fields.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
-  sheet.meta.replaceChildren(
-    ...fields.meta.map((value) => Object.assign(document.createElement('span'), { textContent: value })),
-  );
-  sheet.link.href = app.url;
-  sheet.link.textContent = `${fields.store} ↗`;
-}
 
 function openApp(app, from) {
   returnFocus = from ?? document.activeElement;
-  openAppId = String(app.id);
-  paintSheet(app);
+  sheet.icon.src = app.icon;
+  sheet.icon.alt = `${app.name}のアイコン`;
+  sheet.icon.classList.toggle('is-mac', app.isMac);
+  const glow = from?.style?.getPropertyValue('--glow');
+  if (glow) sheet.icon.style.setProperty('--glow', glow);
+  sheet.name.textContent = app.name;
+  sheet.subtitle.textContent = app.subtitle;
+  sheet.problem.textContent = app.problem;
+  sheet.summary.textContent = app.summary;
+  sheet.highlights.replaceChildren(...app.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
+  const date = app.released.slice(0, 7).replace('-', '.');
+  sheet.meta.replaceChildren(
+    ...[app.platform, app.price, app.genre, `${date} 公開`].map((t) => Object.assign(document.createElement('span'), { textContent: t })),
+  );
+  sheet.link.href = app.url;
+  sheet.link.textContent = `${app.isMac ? 'Mac App Store' : 'App Store'}で見る ↗`;
   if (dialog.open) dialog.close();
   dialog.showModal();
   history.replaceState(null, '', `#app-${app.id}`);
@@ -89,14 +81,9 @@ const tiltBtn = document.getElementById('pg-tilt');
 const canTilt = !reducedMotion
   && 'DeviceOrientationEvent' in window
   && matchMedia('(pointer: coarse) and (hover: none)').matches;
-let tiltOn = false;
-const paintTilt = () => {
-  if (!canTilt) return;
-  tiltBtn.innerHTML = `<span aria-hidden="true">📱</span> ${tiltOn ? t('tilt.off') : t('tilt.on')}`;
-};
 if (canTilt) {
   tiltBtn.hidden = false;
-  paintTilt();
+  let tiltOn = false;
   const onTilt = (e) => {
     if (e.gamma == null) return;
     const angle = (screen.orientation?.angle ?? window.orientation ?? 0) | 0;
@@ -111,7 +98,7 @@ if (canTilt) {
       window.removeEventListener('deviceorientation', onTilt);
       playground.setTilt(0, 1);
       tiltOn = false;
-      paintTilt();
+      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾けて遊ぶ';
       return;
     }
     try {
@@ -121,7 +108,7 @@ if (canTilt) {
       }
       window.addEventListener('deviceorientation', onTilt);
       tiltOn = true;
-      paintTilt();
+      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾きオフ';
     } catch {
       tiltBtn.hidden = true;
     }
@@ -129,99 +116,6 @@ if (canTilt) {
 }
 
 initClinic({ reducedMotion, siteUrl });
-
-onLang(() => {
-  paintTilt();
-  if (dialog.open && openAppId) {
-    const app = byId.get(openAppId);
-    if (app) paintSheet(app);
-  }
-});
-
-const dock = document.getElementById('dock');
-const heroPaths = document.querySelector('.hero .paths');
-const topbar = document.querySelector('.topbar');
-const toTop = document.getElementById('to-top');
-const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
-let pathObserver;
-let picked = null;
-
-function sectionInView() {
-  if (!topbar) return null;
-  const line = topbar.offsetHeight + 72;
-  const play = document.getElementById('play')?.getBoundingClientRect();
-  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
-  if (clinic && clinic.top <= line && clinic.bottom > line) return 'clinic';
-  if (play && play.top <= line) return 'play';
-  return null;
-}
-
-function markPath() {
-  if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
-  const seen = sectionInView();
-  if (seen) picked = null;
-  const active = seen || picked;
-  for (const link of pathLinks) {
-    const on = active && link.getAttribute('href') === `#${active}`;
-    if (on) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-
-function setBarHeight() {
-  if (!topbar) return;
-  document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
-}
-
-function setDock(on) {
-  if (!dock) return;
-  dock.classList.toggle('is-on', on);
-  dock.setAttribute('aria-hidden', on ? 'false' : 'true');
-  if ('inert' in dock) dock.inert = !on;
-}
-
-function watchPaths() {
-  pathObserver?.disconnect();
-  if (!dock || !heroPaths || !topbar || !('IntersectionObserver' in window)) return;
-  const headerH = topbar.offsetHeight;
-  pathObserver = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    const ai = document.documentElement.dataset.lang === 'ai';
-    const goneUp = !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH + 1;
-    setDock(goneUp && !ai);
-  }, { rootMargin: `-${headerH}px 0px 0px 0px`, threshold: 0 });
-  pathObserver.observe(heroPaths);
-}
-
-setBarHeight();
-setDock(false);
-watchPaths();
-markPath();
-if ('ResizeObserver' in window && topbar) {
-  new ResizeObserver(() => { setBarHeight(); watchPaths(); }).observe(topbar);
-} else {
-  window.addEventListener('resize', () => { setBarHeight(); watchPaths(); });
-}
-if ('IntersectionObserver' in window) {
-  const sectionIO = new IntersectionObserver(() => markPath(), { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
-  for (const id of ['play', 'clinic']) {
-    const el = document.getElementById(id);
-    if (el) sectionIO.observe(el);
-  }
-}
-for (const link of pathLinks) {
-  link.addEventListener('click', () => {
-    picked = link.getAttribute('href') === '#clinic' ? 'clinic' : 'play';
-    markPath();
-  });
-}
-onLang(() => { setDock(false); watchPaths(); markPath(); });
-
-toTop?.addEventListener('click', () => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  document.querySelector('.brand')?.focus({ preventScroll: true });
-});
 
 if (location.hash.startsWith('#app-')) {
   const app = byId.get(location.hash.slice(5));

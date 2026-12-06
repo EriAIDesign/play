@@ -47,7 +47,7 @@ for (const r of software) {
     fullName: r.trackName,
     platform: c.platform,
     isMac: r.kind === 'mac-software',
-    price: c.price ?? r.formattedPrice,
+    price: r.formattedPrice,
     genre: GENRE_JA[r.primaryGenreName] ?? r.primaryGenreName,
     released: r.releaseDate.slice(0, 10),
     url: r.trackViewUrl.replace(/[?&]uo=4$/, ''),
@@ -59,15 +59,7 @@ for (const r of software) {
   });
 }
 
-const LEAD = [6759777817, 6805932115, 6786477106]; // Copin, Calppy, 今だけ壁紙
 apps.sort((a, b) => b.released.localeCompare(a.released));
-apps.sort((a, b) => {
-  const rank = (id) => {
-    const i = LEAD.indexOf(id);
-    return i === -1 ? LEAD.length : i;
-  };
-  return rank(a.id) - rank(b.id);
-});
 await mkdir(path.join(root, 'assets/data'), { recursive: true });
 await writeFile(path.join(root, 'assets/data/apps.json'), JSON.stringify(apps, null, 2) + '\n');
 

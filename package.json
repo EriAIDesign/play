@@ -1,7 +1,7 @@
 {
   "name": "eri-portfolio",
   "private": true,
-  "description": "Portfolio site for Eri (EriAIDesign). Static files, no build step required.",
+  "description": "Portfolio site for Eri Takemiya (EriAIDesign). Static files, no build step required.",
   "scripts": {
     "start": "python3 -m http.server 8080",
     "data": "node scripts/build-data.mjs"

@@ -1,6 +1,6 @@
 # EriAIDesign portfolio
 
-Static portfolio for Eri (EriAIDesign). No build step and no runtime dependencies: open `index.html`, or serve the folder with any static host.
+Static portfolio for Eri Takemiya (EriAIDesign). No build step and no runtime dependencies: open `index.html`, or serve the folder with any static host.
 
 ```bash
 python3 -m http.server 8080
@@ -22,10 +22,10 @@ node scripts/build-data.mjs
 
 **Any other static host** (Cloudflare Pages, Netlify, S3): publish this directory as the site root. There is no install and no build command.
 
-The page head uses `https://eriaidesign.github.io/play/` (canonical, `og:url`, `og:image`, `twitter:image`). If the public URL is different, replace that origin in `index.html` so link previews on X point at this site. The image is `og.png` (2400×1260).
+The page head uses `https://eriaidesign.github.io/play/` (canonical, `og:url`, `og:image`, `twitter:image`). If the public URL is different, replace that origin in `index.html` so link previews on X point at this site. The image is `og.png` (1200×630).
 
 ## Notes
 
-- Japanese is the default language. The page also offers English, 简体中文, and an AI-readable view. `llms.txt` and JSON-LD (Person + SoftwareApplication) use the same facts.
+- Japanese is the primary language. A short English line sits under the headline.
 - The icon playground and UX診察 respect `prefers-reduced-motion`: icons sit in a static grid, and motion is reduced to state changes.
-- Do not add an email address, a street address, or a kanji surname. The public name is Eri (EriAIDesign). App Store URLs stay as the store publishes them.
+- Do not add an email address, a street address, or a kanji surname.
