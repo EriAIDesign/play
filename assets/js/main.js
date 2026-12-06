@@ -145,22 +145,27 @@ const toTop = document.getElementById('to-top');
 const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
 let pathObserver;
 let picked = null;
+let stickUntil = 0;
 
 function sectionInView() {
   if (!topbar) return null;
-  const line = topbar.offsetHeight + 72;
-  const play = document.getElementById('play')?.getBoundingClientRect();
+  const headerH = topbar.offsetHeight;
+  const paths = heroPaths?.getBoundingClientRect();
+  if (paths && paths.bottom > headerH + 4) return null;
+  const line = Math.max(headerH + 48, Math.min(window.innerHeight * 0.42, headerH + 280));
   const clinic = document.getElementById('clinic')?.getBoundingClientRect();
-  if (clinic && clinic.top <= line && clinic.bottom > line) return 'clinic';
-  if (play && play.top <= line) return 'play';
+  if (clinic && clinic.top <= line && clinic.bottom > headerH) return 'clinic';
+  const play = document.getElementById('play')?.getBoundingClientRect();
+  if (play && play.bottom > headerH) return 'play';
   return null;
 }
 
 function markPath() {
   if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
   const seen = sectionInView();
-  if (seen) picked = null;
-  const active = seen || picked;
+  if (picked && seen === picked) picked = null;
+  else if (picked && seen && performance.now() >= stickUntil) picked = null;
+  const active = picked || seen;
   for (const link of pathLinks) {
     const on = active && link.getAttribute('href') === `#${active}`;
     if (on) link.setAttribute('aria-current', 'location');
@@ -198,10 +203,15 @@ setDock(false);
 watchPaths();
 markPath();
 if ('ResizeObserver' in window && topbar) {
-  new ResizeObserver(() => { setBarHeight(); watchPaths(); }).observe(topbar);
+  new ResizeObserver(() => { setBarHeight(); watchPaths(); markPath(); }).observe(topbar);
 } else {
-  window.addEventListener('resize', () => { setBarHeight(); watchPaths(); });
+  window.addEventListener('resize', () => { setBarHeight(); watchPaths(); markPath(); });
 }
+let scrollTick = 0;
+window.addEventListener('scroll', () => {
+  if (scrollTick) return;
+  scrollTick = requestAnimationFrame(() => { scrollTick = 0; markPath(); });
+}, { passive: true });
 if ('IntersectionObserver' in window) {
   const sectionIO = new IntersectionObserver(() => markPath(), { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
   for (const id of ['play', 'clinic']) {
@@ -212,6 +222,7 @@ if ('IntersectionObserver' in window) {
 for (const link of pathLinks) {
   link.addEventListener('click', () => {
     picked = link.getAttribute('href') === '#clinic' ? 'clinic' : 'play';
+    stickUntil = performance.now() + 1000;
     markPath();
   });
 }
@@ -234,6 +245,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     }
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px 0px 0px' });
   targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
 }

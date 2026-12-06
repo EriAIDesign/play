@@ -154,7 +154,7 @@ export function buildAiText() {
     'freelance_since: 2012',
     'apps_shipped: 8',
     'ux_review: about 3 minutes',
-    'availability: remote work from January 2027',
+    'availability: from 2027-01, fully remote, short hours preferred',
     'contact: https://x.com/EriAIDesign',
     'handle: @EriAIDesign',
     '',

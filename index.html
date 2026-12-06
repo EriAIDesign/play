@@ -88,11 +88,11 @@
       <pre id="ai-doc" aria-label="Machine-readable portfolio"></pre>
     </div>
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <nav class="paths" data-i18n-aria="path.label" aria-label="このサイトでできること">
+        <a href="#play" data-i18n-html="path.play">アプリの<br class="br-sm">アイコンで遊ぶ</a>
+        <a class="paths__go" href="#clinic" data-i18n-html="path.clinic">UX診察を<br class="br-sm">やってみる</a>
+      </nav>
       <div class="hero__copy">
-        <nav class="paths" data-i18n-aria="path.label" aria-label="このサイトでできること">
-          <a href="#play" data-i18n-html="path.play">アプリの<br class="br-sm">アイコンで遊ぶ</a>
-          <a class="paths__go" href="#clinic" data-i18n-html="path.clinic">UX診察を<br>やってみる</a>
-        </nav>
         <p class="hero__role"><span class="hero__job" data-i18n="hero.job">UXデザイナー</span> <span class="hero__name" data-i18n="hero.name">Eri</span></p>
         <h1 id="hero-title" class="hero__title">
           <span class="line" data-i18n="hero.l1">使いにくさを</span>
@@ -115,6 +115,67 @@
           <p class="pg-count" aria-live="off"><span id="pg-pokes">0</span> <span data-i18n="poke.unit">ぷに</span></p>
         </div>
       </div>
+    </section>
+
+    <section class="section clinic" id="clinic" aria-labelledby="clinic-title">
+      <div class="section__head">
+        <p class="eyebrow" data-i18n="clinic.eyebrow">Signature toy · UX Clinic</p>
+        <h2 id="clinic-title"><span data-i18n="clinic.title">UX診察</span> <span class="clinic__steth" aria-hidden="true">🩺</span></h2>
+        <p class="section__lead" data-i18n-html="clinic.lead">
+          Eriは、アプリやプロダクトの使いにくいところを約3分で見つけて改善案まで出します。<br class="br-lg">
+          下の画面をタップして、あやしいところを治してみてください。
+        </p>
+      </div>
+
+      <div class="clinic__stage">
+        <div class="clinic__phone-col">
+          <div class="clinic__hud">
+            <div class="hud__timer" data-i18n-aria="hud.time" aria-label="経過時間"><span class="hud__label">TIME</span><span id="cx-time">0:00.0</span></div>
+            <div class="hud__health">
+              <span class="hud__label" data-i18n="hud.health">UX健康度</span>
+              <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" data-i18n-aria="hud.health" aria-label="UX健康度" id="cx-meter">
+                <div class="meter__fill" id="cx-meter-fill"></div>
+              </div>
+              <span id="cx-score" class="hud__score">28</span>
+            </div>
+          </div>
+
+          <p class="clinic__who"><span class="hud__label" data-i18n="patient">患者</span> <span data-cx-patient>…</span></p>
+          <div class="phone" id="cx-phone">
+            <div class="phone__notch" aria-hidden="true"></div>
+            <div class="phone__screen" id="cx-screen">
+              <div class="cx-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+              <div class="cx-case" id="cx-case"></div>
+              <div class="cx-healed" aria-hidden="true" data-i18n="healed">✨ 整いました</div>
+            </div>
+            <div class="cx-cursor" id="cx-cursor" aria-hidden="true">🩺</div>
+          </div>
+
+          <div class="clinic__controls">
+            <button class="btn btn--ghost" type="button" id="cx-hint" data-i18n="btn.hint">ヒント</button>
+            <button class="btn btn--ghost" type="button" id="cx-next" data-i18n="btn.next">別の患者を診る</button>
+            <button class="btn btn--primary" type="button" id="cx-auto"><span aria-hidden="true">🩺</span> <span data-i18n="btn.auto">Eriにおまかせ</span></button>
+          </div>
+        </div>
+
+        <div class="clinic__chart">
+          <h3 class="chart__title"><span data-i18n="chart.title">カルテ</span> <span class="gloss" data-i18n="chart.gloss">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / <span id="cx-total">6</span></span></h3>
+          <ol class="chart__list" id="cx-list" aria-live="polite"></ol>
+          <p class="chart__empty" id="cx-empty" data-i18n="chart.empty">まだ所見はありません。画面のあやしいところをタップ。</p>
+
+          <div class="certificate" id="cx-cert" hidden>
+            <p class="certificate__kicker"><span data-i18n="cert.kicker">診断書</span> <span class="gloss" data-i18n="cert.gloss">Certificate</span></p>
+            <p class="certificate__case" id="cx-cert-case">患者：登録画面</p>
+            <p class="certificate__main"><span id="cx-cert-n">6</span>つの問題を <strong id="cx-cert-time">0:00</strong> で治療</p>
+            <p class="certificate__note" id="cx-cert-note">Eriの本番は、アプリやプロダクトをまるごと約3分で。</p>
+            <div class="certificate__actions">
+              <a class="btn btn--x" id="cx-share" href="https://x.com/intent/post" target="_blank" rel="noopener"><span aria-hidden="true">𝕏</span> <span data-i18n="share.btn">結果をポスト</span></a>
+              <button class="btn btn--ghost" type="button" id="cx-reset" data-i18n="btn.reset">もう一度散らかす</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="cx-announce" aria-live="assertive"></p>
     </section>
 
     <section class="section apps" id="apps" aria-labelledby="apps-title">
@@ -228,67 +289,6 @@
       </p>
     </section>
 
-    <section class="section clinic" id="clinic" aria-labelledby="clinic-title">
-      <div class="section__head">
-        <p class="eyebrow" data-i18n="clinic.eyebrow">Signature toy · UX Clinic</p>
-        <h2 id="clinic-title"><span data-i18n="clinic.title">UX診察</span> <span class="clinic__steth" aria-hidden="true">🩺</span></h2>
-        <p class="section__lead" data-i18n-html="clinic.lead">
-          Eriは、アプリやプロダクトの使いにくいところを約3分で見つけて改善案まで出します。<br class="br-lg">
-          下の画面をタップして、あやしいところを治してみてください。
-        </p>
-      </div>
-
-      <div class="clinic__stage">
-        <div class="clinic__phone-col">
-          <div class="clinic__hud">
-            <div class="hud__timer" data-i18n-aria="hud.time" aria-label="経過時間"><span class="hud__label">TIME</span><span id="cx-time">0:00.0</span></div>
-            <div class="hud__health">
-              <span class="hud__label" data-i18n="hud.health">UX健康度</span>
-              <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" data-i18n-aria="hud.health" aria-label="UX健康度" id="cx-meter">
-                <div class="meter__fill" id="cx-meter-fill"></div>
-              </div>
-              <span id="cx-score" class="hud__score">28</span>
-            </div>
-          </div>
-
-          <p class="clinic__who"><span class="hud__label" data-i18n="patient">患者</span> <span data-cx-patient>…</span></p>
-          <div class="phone" id="cx-phone">
-            <div class="phone__notch" aria-hidden="true"></div>
-            <div class="phone__screen" id="cx-screen">
-              <div class="cx-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
-              <div class="cx-case" id="cx-case"></div>
-              <div class="cx-healed" aria-hidden="true" data-i18n="healed">✨ 整いました</div>
-            </div>
-            <div class="cx-cursor" id="cx-cursor" aria-hidden="true">🩺</div>
-          </div>
-
-          <div class="clinic__controls">
-            <button class="btn btn--ghost" type="button" id="cx-hint" data-i18n="btn.hint">ヒント</button>
-            <button class="btn btn--ghost" type="button" id="cx-next" data-i18n="btn.next">別の患者を診る</button>
-            <button class="btn btn--primary" type="button" id="cx-auto"><span aria-hidden="true">🩺</span> <span data-i18n="btn.auto">Eriにおまかせ</span></button>
-          </div>
-        </div>
-
-        <div class="clinic__chart">
-          <h3 class="chart__title"><span data-i18n="chart.title">カルテ</span> <span class="gloss" data-i18n="chart.gloss">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / <span id="cx-total">6</span></span></h3>
-          <ol class="chart__list" id="cx-list" aria-live="polite"></ol>
-          <p class="chart__empty" id="cx-empty" data-i18n="chart.empty">まだ所見はありません。画面のあやしいところをタップ。</p>
-
-          <div class="certificate" id="cx-cert" hidden>
-            <p class="certificate__kicker"><span data-i18n="cert.kicker">診断書</span> <span class="gloss" data-i18n="cert.gloss">Certificate</span></p>
-            <p class="certificate__case" id="cx-cert-case">患者：登録画面</p>
-            <p class="certificate__main"><span id="cx-cert-n">6</span>つの問題を <strong id="cx-cert-time">0:00</strong> で治療</p>
-            <p class="certificate__note" id="cx-cert-note">Eriの本番は、アプリやプロダクトをまるごと約3分で。</p>
-            <div class="certificate__actions">
-              <a class="btn btn--x" id="cx-share" href="https://x.com/intent/post" target="_blank" rel="noopener"><span aria-hidden="true">𝕏</span> <span data-i18n="share.btn">結果をポスト</span></a>
-              <button class="btn btn--ghost" type="button" id="cx-reset" data-i18n="btn.reset">もう一度散らかす</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="sr-only" id="cx-announce" aria-live="assertive"></p>
-    </section>
-
     <section class="section skills" id="skills" aria-labelledby="skills-title">
       <div class="section__head">
         <p class="eyebrow" data-i18n="skills.eyebrow">What I do</p>
@@ -333,7 +333,7 @@
       <div class="contact__card">
         <p class="eyebrow" data-i18n="contact.eyebrow">Work with me</p>
         <h2 id="contact-title" data-i18n-html="contact.title">2027年1月から<br class="br-sm">お仕事をお受けします。</h2>
-        <p class="contact__lead" data-i18n-html="contact.lead">リモートで、UX/UIデザイン・UX改善・アプリ開発のご相談を。<br>ご連絡は X <a href="https://x.com/EriAIDesign" target="_blank" rel="noopener">@EriAIDesign</a> へどうぞ。</p>
+        <p class="contact__lead" data-i18n-html="contact.lead">リモートで、UX/UIデザイン・UX改善・アプリ開発のご相談を。フルリモート・時短だと助かります。<br>ご連絡は X <a href="https://x.com/EriAIDesign" target="_blank" rel="noopener">@EriAIDesign</a> へどうぞ。</p>
         <ul class="links" role="list">
           <li><a class="link-pill" href="https://x.com/EriAIDesign" target="_blank" rel="noopener"><span class="link-pill__icon" aria-hidden="true">𝕏</span>@EriAIDesign</a></li>
           <li><a class="link-pill" href="https://apps.apple.com/jp/developer/eri-takemiya/id1880592105" target="_blank" rel="noopener"><span class="link-pill__icon" aria-hidden="true">A</span>App Store</a></li>

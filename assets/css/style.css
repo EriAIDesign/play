@@ -209,7 +209,28 @@ html[data-lang="ai"] .dock-hold { display: none; }
   max-width: 1280px; margin: 0 auto;
 }
 @media (min-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr); align-items: center; padding-top: 28px; min-height: calc(100svh - 148px); }
+  :root { --hero-play: min(520px, 42vw); }
+  .topbar {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 24px; padding-top: 8px; padding-bottom: 0;
+  }
+  .topbar__row { flex: 0 1 auto; justify-content: flex-start; gap: 20px; flex-wrap: nowrap; }
+  .lang { width: auto; margin-left: auto; align-self: center; }
+  .lang button { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) var(--hero-play);
+    grid-template-areas: "copy paths" "copy play";
+    align-items: start; max-width: none; min-height: 0;
+    column-gap: 36px; row-gap: 10px;
+    padding-top: 12px; padding-bottom: 4px;
+  }
+  .hero__copy { grid-area: copy; }
+  .hero .paths { grid-area: paths; align-self: start; margin: 0; border-radius: 999px; padding: 4px; }
+  .hero .paths a { min-height: 44px; border-radius: 999px; white-space: nowrap; font-size: 0.92rem; padding: 8px 16px; }
+  .playground-wrap { grid-area: play; }
+  .dock { left: auto; right: var(--pad); width: var(--hero-play); }
+  #clinic { padding-top: 20px; }
+  #clinic .section__head { max-width: 640px; }
 }
 .hero__role {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em;
@@ -272,7 +293,7 @@ html[data-lang="ai"] .dock-hold { display: none; }
   .hero__status { margin-top: 12px; }
   .playground { height: 300px; }
 }
-@media (min-width: 960px) { .playground { height: min(620px, calc(100svh - 170px)); } }
+@media (min-width: 960px) { .playground { height: clamp(320px, calc(100svh - 420px), 500px); } }
 
 .playground__hint {
   position: absolute; left: 16px; top: 14px;
