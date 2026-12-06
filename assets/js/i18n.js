@@ -265,9 +265,12 @@ export function setLang(next, { persist = true } = {}) {
   for (const fn of listeners) fn(lang);
 }
 
+let wired = false;
+
 function wire() {
   const group = document.querySelector('.lang');
-  if (!group) return;
+  if (!group || wired) return;
+  wired = true;
   const buttons = () => [...group.querySelectorAll('[data-lang]')];
   group.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-lang]');
@@ -292,9 +295,16 @@ function wire() {
   });
 }
 
+export function bindLang() {
+  window.__eriSetLang = setLang;
+  wire();
+}
+
 export function initI18n() {
   lang = readSaved() || fromNavigator();
   apply();
   wire();
   for (const fn of listeners) fn(lang);
 }
+
+bindLang();
