@@ -73,6 +73,11 @@ function genre(value, L) {
 }
 
 function price(value, L) {
+  if (value === '無料（アプリ内課金あり）') {
+    if (L === 'en') return 'Free (in-app purchases)';
+    if (L === 'zh') return '免费（含应用内购买）';
+    return value;
+  }
   if (value !== '無料') return value;
   if (L === 'en') return 'Free';
   if (L === 'zh') return '免费';

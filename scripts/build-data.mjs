@@ -47,7 +47,7 @@ for (const r of software) {
     fullName: r.trackName,
     platform: c.platform,
     isMac: r.kind === 'mac-software',
-    price: r.formattedPrice,
+    price: c.price ?? r.formattedPrice,
     genre: GENRE_JA[r.primaryGenreName] ?? r.primaryGenreName,
     released: r.releaseDate.slice(0, 10),
     url: r.trackViewUrl.replace(/[?&]uo=4$/, ''),
