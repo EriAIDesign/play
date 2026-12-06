@@ -139,10 +139,10 @@ onLang(() => {
 });
 
 const dock = document.getElementById('dock');
-const heroPaths = document.querySelector('.hero .paths');
+const hero = document.getElementById('clinic');
 const topbar = document.querySelector('.topbar');
 const toTop = document.getElementById('to-top');
-const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
+const pathLinks = [...document.querySelectorAll('.dock__switch a')];
 let pathObserver;
 let picked = null;
 let stickUntil = 0;
@@ -185,7 +185,7 @@ function setDock(on) {
 
 function watchPaths() {
   pathObserver?.disconnect();
-  if (!dock || !heroPaths || !topbar || !('IntersectionObserver' in window)) return;
+  if (!dock || !hero || !topbar || !('IntersectionObserver' in window)) return;
   const headerH = topbar.offsetHeight;
   pathObserver = new IntersectionObserver((entries) => {
     const entry = entries[0];
@@ -193,7 +193,7 @@ function watchPaths() {
     const goneUp = !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH + 1;
     setDock(goneUp && !ai);
   }, { rootMargin: `-${headerH}px 0px 0px 0px`, threshold: 0 });
-  pathObserver.observe(heroPaths);
+  pathObserver.observe(hero);
 }
 
 setBarHeight();
