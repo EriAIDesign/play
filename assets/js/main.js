@@ -143,42 +143,79 @@ const heroPaths = document.querySelector('.hero .paths');
 const topbar = document.querySelector('.topbar');
 const toTop = document.getElementById('to-top');
 const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
+let pathObserver;
+let picked = null;
+
+function sectionInView() {
+  if (!topbar) return null;
+  const line = topbar.offsetHeight + 72;
+  const play = document.getElementById('play')?.getBoundingClientRect();
+  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
+  if (clinic && clinic.top <= line && clinic.bottom > line) return 'clinic';
+  if (play && play.top <= line) return 'play';
+  return null;
+}
 
 function markPath() {
   if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
-  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
-  if (!clinic) return;
-  const inClinic = clinic.top < window.innerHeight * 0.45 && clinic.bottom > 80;
+  const seen = sectionInView();
+  if (seen) picked = null;
+  const active = seen || picked;
   for (const link of pathLinks) {
-    const on = inClinic ? link.getAttribute('href') === '#clinic' : link.getAttribute('href') === '#play';
+    const on = active && link.getAttribute('href') === `#${active}`;
     if (on) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
 
-function syncDock() {
-  if (!dock || !heroPaths || !topbar) return;
-  const ai = document.documentElement.dataset.lang === 'ai';
-  const headerBottom = topbar.getBoundingClientRect().bottom;
-  const pathsBottom = heroPaths.getBoundingClientRect().bottom;
-  let show = false;
-  if (!ai) {
-    if (dock.hidden) show = pathsBottom <= headerBottom + 1;
-    else {
-      const dockH = dock.getBoundingClientRect().height;
-      show = pathsBottom <= headerBottom - dockH - 8 + 1;
-    }
-  }
-  dock.hidden = !show;
+function setBarHeight() {
+  if (!topbar) return;
   document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
-  markPath();
 }
 
-syncDock();
-window.addEventListener('scroll', syncDock, { passive: true });
-window.addEventListener('resize', syncDock);
-window.addEventListener('load', syncDock);
-onLang(syncDock);
+function setDock(on) {
+  if (!dock) return;
+  dock.classList.toggle('is-on', on);
+  dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+  if ('inert' in dock) dock.inert = !on;
+}
+
+function watchPaths() {
+  pathObserver?.disconnect();
+  if (!dock || !heroPaths || !topbar || !('IntersectionObserver' in window)) return;
+  const headerH = topbar.offsetHeight;
+  pathObserver = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+    const ai = document.documentElement.dataset.lang === 'ai';
+    const goneUp = !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH + 1;
+    setDock(goneUp && !ai);
+  }, { rootMargin: `-${headerH}px 0px 0px 0px`, threshold: 0 });
+  pathObserver.observe(heroPaths);
+}
+
+setBarHeight();
+setDock(false);
+watchPaths();
+markPath();
+if ('ResizeObserver' in window && topbar) {
+  new ResizeObserver(() => { setBarHeight(); watchPaths(); }).observe(topbar);
+} else {
+  window.addEventListener('resize', () => { setBarHeight(); watchPaths(); });
+}
+if ('IntersectionObserver' in window) {
+  const sectionIO = new IntersectionObserver(() => markPath(), { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  for (const id of ['play', 'clinic']) {
+    const el = document.getElementById(id);
+    if (el) sectionIO.observe(el);
+  }
+}
+for (const link of pathLinks) {
+  link.addEventListener('click', () => {
+    picked = link.getAttribute('href') === '#clinic' ? 'clinic' : 'play';
+    markPath();
+  });
+}
+onLang(() => { setDock(false); watchPaths(); markPath(); });
 
 toTop?.addEventListener('click', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
