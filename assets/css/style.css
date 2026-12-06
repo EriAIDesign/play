@@ -124,8 +124,8 @@ h1, h2, h3, p { margin: 0; }
 html[data-lang="ai"] .to-top { display: none; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.86rem; color: var(--muted); text-decoration: none; letter-spacing: -0.01em; }
 .brand__dot {
-  width: 14px; height: 14px; border-radius: 5px; background: var(--accent);
-  box-shadow: inset -2px -3px 0 rgba(0, 0, 0, 0.15), inset 2px 2px 0 rgba(255, 255, 255, 0.5);
+  width: 14px; height: 14px; border-radius: 5px; background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
   animation: dot-wobble 3.6s var(--ease-spring) infinite;
 }
 @keyframes dot-wobble {
@@ -163,6 +163,7 @@ html[data-lang="ai"] .to-top { display: none; }
   font-size: clamp(1.45rem, 4.6vw, 1.9rem); font-weight: 800; letter-spacing: -0.03em;
   line-height: 1.15; color: var(--ink);
 }
+h2, h3, h4, strong, b { font-weight: 400; }
 .hero__title {
   margin-top: 0;
   font-size: clamp(1.85rem, 7.4vw, 2.7rem);
