@@ -699,7 +699,8 @@ h2, h3, h4, strong, b { font-weight: 400; }
 
 .ai-view {
   display: none;
-  max-width: 880px; margin: 0 auto; padding: 8px var(--pad) 72px; min-width: 0;
+  width: min(1120px, calc(100% - 96px)); max-width: none;
+  margin: 0 auto; padding: 8px 0 72px; min-width: 0;
 }
 html[data-lang="ai"] .ai-view { display: block; }
 html[data-lang="ai"] main > section,
