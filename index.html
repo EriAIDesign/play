@@ -195,7 +195,7 @@
         <h2 id="clinic-title">UX診察 <span class="clinic__steth" aria-hidden="true">🩺</span></h2>
         <p class="section__lead">
           Eriは、サイトの使いにくいところを約3分で見つけて改善案まで出します。<br class="br-lg">
-          下の「ダメな登録画面」をタップして、あやしいところを治してみてください。
+          下の画面をタップして、あやしいところを治してみてください。
         </p>
       </div>
 
@@ -212,41 +212,12 @@
             </div>
           </div>
 
+          <p class="clinic__who"><span class="hud__label">患者</span> <span data-cx-patient>…</span></p>
           <div class="phone" id="cx-phone">
             <div class="phone__notch" aria-hidden="true"></div>
             <div class="phone__screen" id="cx-screen">
               <div class="cx-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
-              <button class="cx cx-logo" type="button" data-decoy="ロゴ">
-                <span class="cx-logo__mark" aria-hidden="true">✿</span> Tsumiki
-              </button>
-              <button class="cx cx-title" type="button" data-issue="contrast" aria-label="見出しを診る">
-                <span class="cx-title__text">アカウント作成</span>
-                <span class="cx-title__sub">30秒で完了します</span>
-              </button>
-              <button class="cx cx-field cx-field--name" type="button" data-issue="label" aria-label="ニックネーム欄を診る">
-                <span class="cx-label">ニックネーム</span>
-                <span class="cx-input"><span class="cx-ph">ニックネーム</span><span class="cx-typed">ma</span></span>
-              </button>
-              <button class="cx cx-field cx-field--pass" type="button" data-issue="error" aria-label="パスワード欄を診る">
-                <span class="cx-label">パスワード</span>
-                <span class="cx-input"><span class="cx-typed">•••••</span></span>
-                <span class="cx-error"><span aria-hidden="true">⚠︎</span> 8文字以上で入力してください</span>
-              </button>
-              <button class="cx cx-check" type="button" data-issue="target" aria-label="同意チェックを診る">
-                <span class="cx-check__box" aria-hidden="true"></span>
-                <span class="cx-check__text">利用規約に同意します</span>
-              </button>
-              <button class="cx cx-actions" type="button" data-issue="priority" aria-label="ボタンを診る">
-                <span class="cx-btn cx-btn--ok">OK</span>
-                <span class="cx-btn cx-btn--cancel">キャンセル</span>
-                <span class="cx-btn cx-btn--primary">登録する</span>
-                <span class="cx-btn cx-btn--later">あとで</span>
-              </button>
-              <button class="cx cx-banner" type="button" data-issue="banner" aria-label="クーポンのバナーを診る">
-                <span class="cx-banner__big">🎉 今だけ！<br>アプリ限定クーポン</span>
-                <span class="cx-banner__x" aria-hidden="true">×</span>
-                <span class="cx-banner__slim">🎉 クーポンは登録後に届きます</span>
-              </button>
+              <div class="cx-case" id="cx-case"></div>
               <div class="cx-healed" aria-hidden="true">✨ 整いました</div>
             </div>
             <div class="cx-cursor" id="cx-cursor" aria-hidden="true">🩺</div>
@@ -254,17 +225,19 @@
 
           <div class="clinic__controls">
             <button class="btn btn--ghost" type="button" id="cx-hint">ヒント</button>
+            <button class="btn btn--ghost" type="button" id="cx-next">別の患者を診る</button>
             <button class="btn btn--primary" type="button" id="cx-auto"><span aria-hidden="true">🩺</span> Eriにおまかせ</button>
           </div>
         </div>
 
         <div class="clinic__chart">
-          <h3 class="chart__title">カルテ <span lang="en">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / 6</span></h3>
+          <h3 class="chart__title">カルテ <span lang="en">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / <span id="cx-total">6</span></span></h3>
           <ol class="chart__list" id="cx-list" aria-live="polite"></ol>
           <p class="chart__empty" id="cx-empty">まだ所見はありません。画面のあやしいところをタップ。</p>
 
           <div class="certificate" id="cx-cert" hidden>
             <p class="certificate__kicker">診断書 <span lang="en">Certificate</span></p>
+            <p class="certificate__case" id="cx-cert-case">患者：登録画面</p>
             <p class="certificate__main"><span id="cx-cert-n">6</span>つの問題を <strong id="cx-cert-time">0:00</strong> で治療</p>
             <p class="certificate__note" id="cx-cert-note">Eriの本番は、サイトまるごとを約3分で。</p>
             <div class="certificate__actions">

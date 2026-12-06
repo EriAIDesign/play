@@ -71,10 +71,10 @@ await m.locator('#clinic').scrollIntoViewIfNeeded();
 await m.evaluate(() => document.getElementById('clinic').scrollIntoView({ block: 'start' }));
 await m.waitForTimeout(300);
 await m.screenshot({ path: `${out}/mobile-clinic.png` });
-await m.locator('.cx-banner').click({ force: true });
+await m.locator('#cx-screen [data-issue]').first().click({ force: true });
 await m.waitForTimeout(400);
 const firstFinding = await m.locator('.chart__problem').first().textContent();
-if (!firstFinding?.includes('バナー')) problems.push(`manual diagnosis failed: ${firstFinding}`);
+if (!firstFinding || firstFinding.length < 6) problems.push(`manual diagnosis failed: ${firstFinding}`);
 
 await m.locator('#cx-auto').tap();
 await m.waitForSelector('#cx-cert:not([hidden])', { timeout: 12000 });
