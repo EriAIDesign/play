@@ -813,7 +813,7 @@ html[lang="en"] span[lang="en"].gloss { display: none; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px 280px;
     gap: 48px;
-    align-items: center;
+    align-items: start;
   }
   .hero__copy { align-self: start; }
   .hero__role { padding-top: 4px; }
