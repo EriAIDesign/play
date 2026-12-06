@@ -134,7 +134,7 @@ export function buildAiText() {
     '# Eri',
     'alternate_name: EriAIDesign',
     'role: UX designer',
-    'promise: Finds what is hard to use on a site, and proposes the fix, in about 3 minutes.',
+    'promise: Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.',
     `url: ${SITE}`,
     `llms_txt: ${SITE}llms.txt`,
     'schema: JSON-LD Person + SoftwareApplication in <head>',
