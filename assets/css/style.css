@@ -299,7 +299,7 @@ html[data-lang="en"] .hero__en { display: block; }
 }
 
 .phone {
-  position: relative; width: 100%; max-width: 340px; aspect-ratio: 340 / 600;
+  position: relative; width: 100%; max-width: 340px; aspect-ratio: 340 / 600; overflow: clip;
   padding: 12px; border-radius: 46px;
   background: linear-gradient(145deg, #2a2830, #0f0e12);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
@@ -443,7 +443,7 @@ html[data-lang="en"] .hero__en { display: block; }
 .cx-cursor.is-tap { animation: tap 0.25s ease; }
 @keyframes tap { 50% { scale: 0.8; } }
 
-.clinic__controls { display: flex; gap: 10px; }
+.clinic__controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: min(100%, 340px); margin-top: 36px; position: relative; z-index: 2; }
 
 .clinic__chart {
   padding: 22px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
