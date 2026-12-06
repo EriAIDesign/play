@@ -1,3 +1,5 @@
+import { onLang, t, tf, tr, trHtml } from './i18n.js';
+
 const START_SCORE = 28;
 
 const btn = (id, cls, aria, inner) =>
@@ -33,7 +35,7 @@ const days = (n) => Array.from({ length: n }, (_, i) => `<i>${i + 1}</i>`).join(
 const CASES = [
   {
     id: 'signup',
-    name: '登録画面',
+    jaName: '登録画面',
     issues: [
       { id: 'banner', problem: '割り込みバナーが入力欄を隠している', fix: '閉じるボタンに頼らず、入力の邪魔をしない位置に小さく置く' },
       { id: 'contrast', problem: '見出しが薄くて読めない（コントラスト比 約1.6:1）', fix: '文字と背景のコントラストを4.5:1以上に' },
@@ -56,7 +58,7 @@ const CASES = [
   },
   {
     id: 'checkout',
-    name: 'お会計',
+    jaName: 'お会計',
     issues: [
       { id: 'banner', problem: '「送料無料」の帯が、合計金額の上にかぶさっている', fix: '金額は隠さず、帯は合計の下に小さく置く' },
       { id: 'contrast', problem: '「お支払い」が薄くて、何の画面かすぐ分からない', fix: '見出しは太く濃く。合計より先に目に入るように' },
@@ -80,7 +82,7 @@ const CASES = [
   },
   {
     id: 'settings',
-    name: '設定',
+    jaName: '設定',
     issues: [
       { id: 'contrast', problem: '「設定」が背景に溶けて、画面の名前が読めない', fix: 'タイトルは濃い黒。今どの画面かは常に見えるように' },
       { id: 'toggle', problem: 'スイッチが極小で、オンとオフが色の違いだけ', fix: 'スイッチは指で押せる大きさ。状態は色と言葉の両方で' },
@@ -100,7 +102,7 @@ const CASES = [
   },
   {
     id: 'permission',
-    name: '通知の許可',
+    jaName: '通知の許可',
     issues: [
       { id: 'timing', problem: 'アプリを開いた直後に、通知のお願いが画面を覆っている', fix: '許可は、予約の直前など必要な場面で聞く' },
       { id: 'contrast', problem: 'ダイアログの見出しが薄く、何を聞かれているか読めない', fix: '見出しは「通知を送ってよいか」とはっきり濃く' },
@@ -122,7 +124,7 @@ const CASES = [
   },
   {
     id: 'search',
-    name: '検索結果',
+    jaName: '検索結果',
     issues: [
       { id: 'label', problem: '検索中に文字が消え、何を探していたか欄を見ても分からない', fix: 'ラベルは欄の外に残す。検索語も結果の上に残す' },
       { id: 'ad', problem: '広告が検索結果と同じカードで、「広告」と書いていない', fix: '広告は見た目を分け、「広告」と先に読める位置に' },
@@ -145,7 +147,7 @@ const CASES = [
   },
   {
     id: 'booking',
-    name: '予約',
+    jaName: '予約',
     issues: [
       { id: 'banner', problem: '「空きわずか」が日付の上に乗り、選べる日が見えない', fix: '残数は日付のマスの中に小さく。日付そのものは隠さない' },
       { id: 'target', problem: '日付のマスが約12pxで、隣の日を押してしまう', fix: '日付は44pt四方。曜日も一緒に読めるように' },
@@ -167,7 +169,7 @@ const CASES = [
   },
   {
     id: 'wall',
-    name: 'クッキーと有料壁',
+    jaName: 'クッキーと有料壁',
     issues: [
       { id: 'paywall', problem: '記事の途中に登録の壁が乗り、本文が読めない', fix: '続きの前に、何が無料でどこから有料かを先に示す' },
       { id: 'cookie', problem: 'クッキーの帯が画面下の操作をすべて隠している', fix: '帯は内容を隠さない高さに。スクロールしても本文が読めるように' },
@@ -194,7 +196,7 @@ const CASES = [
   },
   {
     id: 'onboard',
-    name: '初回案内',
+    jaName: '初回案内',
     issues: [
       { id: 'contrast', problem: '説明が薄い灰色で、イラストのほうが先に目に入る', fix: '一文は濃く短く。イラストは文章の邪魔をしない' },
       { id: 'skip', problem: '「スキップ」が右上の極小文字で、ほぼ見えない', fix: 'スキップは押せる大きさで、初回から常に同じ位置に' },
@@ -214,7 +216,7 @@ const CASES = [
   },
   {
     id: 'error',
-    name: 'エラーページ',
+    jaName: 'エラーページ',
     issues: [
       { id: 'vague', problem: '「問題が発生しました」だけで、何が失敗したか分からない', fix: '何をしようとして、何が起きたかをふつうの言葉で' },
       { id: 'code', problem: '英語のコードだけが小さく、直す手がかりにならない', fix: 'コードは控えに回し、まず日本語で次の行動を書く' },
@@ -236,7 +238,7 @@ const CASES = [
   },
   {
     id: 'chat',
-    name: 'チャット',
+    jaName: 'チャット',
     issues: [
       { id: 'overlap', problem: 'チャットの窓が、入力しようとしていた欄にかぶさっている', fix: '窓は画面の端に小さくすぼめ、作業中の欄は隠さない' },
       { id: 'bot', problem: '人の名前で話しているが、自動応答だとどこにも書いていない', fix: '最初の一文で自動応答だと名乗る。人に代わる条件も書く' },
@@ -256,7 +258,7 @@ const CASES = [
   },
   {
     id: 'delivery',
-    name: '配送',
+    jaName: '配送',
     issues: [
       { id: 'contrast', problem: '「配送状況」が薄く、今どこにあるのか見出しで分からない', fix: '見出しは濃く。「配達中」など今の状態をいちばん大きく' },
       { id: 'where', problem: 'ステップが全部同じ灰色で、今どの段階か追えない', fix: '完了・今・これからを、色だけでなく言葉で分ける' },
@@ -279,7 +281,7 @@ const CASES = [
   },
   {
     id: 'password',
-    name: 'パスワード再設定',
+    jaName: 'パスワード再設定',
     issues: [
       { id: 'contrast', problem: '「再設定」が薄く、ログイン画面と見分けがつかない', fix: '見出しは濃く、「メールで再設定する」と目的を書く' },
       { id: 'label', problem: 'メール欄がプレースホルダーだけで、入力すると項目名が消える', fix: 'ラベルは欄の上に固定。入力例に頼らない' },
@@ -408,24 +410,21 @@ export function initClinic({ reducedMotion, siteUrl }) {
     cancelAnimationFrame(timerRaf);
     timeEl.textContent = fmt(finalMs);
     const time = fmt(finalMs);
-    const name = current.name;
+    const name = tr(current.jaName);
     const n = current.issues.length;
     setTimeout(() => {
       if (gen !== generation) return;
       const wasAuto = auto;
       phone.classList.add('is-healed');
-      $('cx-cert-n').textContent = String(n);
-      $('cx-cert-case').textContent = `患者：${name}`;
-      $('cx-cert-time').textContent = time;
-      $('cx-cert-note').textContent = wasAuto
-        ? 'これがEriのやり方。本番では、サイトまるごとを約3分で。'
-        : 'Eriの本番は、サイトまるごとを約3分で。';
-      const text = auto
-        ? `Eriのポートフォリオで「UX診察」を見てきた🩺\n「${name}」が${time}で治っていく…\n#UX診察 @EriAIDesign`
-        : `UX診察で、「${name}」の問題を${n}つ ${time} で治療しました🩺\nあなたは何秒？\n#UX診察 @EriAIDesign`;
+      $('cx-cert-case').textContent = tf('cert.patient', { name });
+      document.querySelector('.certificate__main').innerHTML = tf('cert.line', { n, time });
+      $('cx-cert-note').textContent = wasAuto ? t('cert.note.auto') : t('cert.note.manual');
+      const text = wasAuto
+        ? tf('share.auto', { name, time })
+        : tf('share.manual', { name, n, time });
       $('cx-share').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(`${siteUrl}#clinic`)}`;
       cert.hidden = false;
-      announce.textContent = `${name}の${n}つの問題を${time}で治療しました。`;
+      announce.textContent = tf('done.announce', { name, n, time });
       auto = false;
       autoBtn.disabled = false;
       nextBtn.disabled = false;
@@ -437,14 +436,14 @@ export function initClinic({ reducedMotion, siteUrl }) {
     const key = el.dataset.issue;
     startTimer();
     if (!key) {
-      puff(el, '異常なし 👌');
+      puff(el, t('puff.clear'));
       el.classList.remove('is-probe');
       void el.offsetWidth;
       el.classList.add('is-probe');
       return;
     }
     if (found.includes(key)) {
-      puff(el, '治療ずみ ✓');
+      puff(el, t('puff.done'));
       return;
     }
     const issue = current.issues.find((item) => item.id === key);
@@ -460,11 +459,11 @@ export function initClinic({ reducedMotion, siteUrl }) {
     });
     const li = document.createElement('li');
     li.innerHTML = `<span class="chart__num" aria-hidden="true">${n}</span><span class="chart__problem"></span><span class="chart__fix"></span>`;
-    li.querySelector('.chart__problem').textContent = issue.problem;
-    li.querySelector('.chart__fix').textContent = issue.fix;
+    li.querySelector('.chart__problem').textContent = tr(issue.problem);
+    li.querySelector('.chart__fix').textContent = tr(issue.fix);
     list.appendChild(li);
     empty.hidden = true;
-    announce.textContent = `所見${n}：${issue.problem}。改善：${issue.fix}`;
+    announce.textContent = tf('found.line', { n, problem: tr(issue.problem), fix: tr(issue.fix) });
     setScore();
     if (found.length === current.issues.length) finish(gen);
   };
@@ -477,7 +476,7 @@ export function initClinic({ reducedMotion, siteUrl }) {
     cancelAnimationFrame(timerRaf);
     timeEl.textContent = '0:00.0';
     current = bag[index];
-    caseRoot.innerHTML = `<div class="cx-app" data-case="${current.id}">${current.mount()}</div>`;
+    caseRoot.innerHTML = `<div class="cx-app" data-case="${current.id}">${trHtml(current.mount())}</div>`;
     for (const issue of current.issues) {
       const count = caseRoot.querySelectorAll(`[data-issue="${CSS.escape(issue.id)}"]`).length;
       if (count !== 1) throw new Error(`${current.id}: ${issue.id} mounted ${count}`);
@@ -490,9 +489,9 @@ export function initClinic({ reducedMotion, siteUrl }) {
     cert.hidden = true;
     autoBtn.disabled = false;
     nextBtn.disabled = false;
-    patientEls.forEach((el) => { el.textContent = current.name; });
+    patientEls.forEach((el) => { el.textContent = tr(current.jaName); });
     setScore();
-    if (say) announce.textContent = `別の患者です。${current.name}。あやしいところをタップしてください。`;
+    if (say) announce.textContent = tf('next.patient', { name: tr(current.jaName) });
   };
 
   const advance = () => {
@@ -577,4 +576,5 @@ export function initClinic({ reducedMotion, siteUrl }) {
   });
 
   showCase();
+  onLang(() => { showCase(); });
 }

@@ -1,3 +1,5 @@
+import { jellyLabel } from './i18n.js';
+
 // Tiny soft-body-ish playground: circles for collision, a damped spring for the jelly squash.
 const GRAVITY = 2600;
 const WALL_BOUNCE = 0.42;
@@ -44,8 +46,8 @@ export function initPlayground(root, apps, { onOpen, reducedMotion, onPoke }) {
   apps.forEach((app, i) => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = `jelly${app.isMac ? ' is-mac' : ''}`;
-    el.setAttribute('aria-label', `${app.name}（${app.subtitle}）の詳細を開く`);
+    el.className = 'jelly';
+    el.setAttribute('aria-label', jellyLabel(app));
     el.dataset.app = app.id;
     el.innerHTML = `<span class="jelly__body"><img src="${app.icon}" alt="" width="128" height="128" draggable="false" decoding="async"></span>`;
     root.appendChild(el);

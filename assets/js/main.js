@@ -1,5 +1,8 @@
 import { initPlayground } from './playground.js';
 import { initClinic } from './clinic.js';
+import { appFields, initI18n, onLang, t } from './i18n.js';
+
+initI18n();
 
 const apps = JSON.parse(document.getElementById('apps-data').textContent);
 const byId = new Map(apps.map((a) => [String(a.id), a]));
@@ -19,25 +22,30 @@ const sheet = {
   link: document.getElementById('sheet-link'),
 };
 let returnFocus = null;
+let openAppId = null;
+
+function paintSheet(app) {
+  const fields = appFields(app);
+  sheet.icon.src = app.icon;
+  sheet.icon.alt = fields.iconAlt;
+  const glow = returnFocus?.style?.getPropertyValue?.('--glow');
+  if (glow) sheet.icon.style.setProperty('--glow', glow);
+  sheet.name.textContent = app.name;
+  sheet.subtitle.textContent = fields.subtitle;
+  sheet.problem.textContent = fields.problem;
+  sheet.summary.textContent = fields.summary;
+  sheet.highlights.replaceChildren(...fields.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
+  sheet.meta.replaceChildren(
+    ...fields.meta.map((value) => Object.assign(document.createElement('span'), { textContent: value })),
+  );
+  sheet.link.href = app.url;
+  sheet.link.textContent = `${fields.store} ↗`;
+}
 
 function openApp(app, from) {
   returnFocus = from ?? document.activeElement;
-  sheet.icon.src = app.icon;
-  sheet.icon.alt = `${app.name}のアイコン`;
-  sheet.icon.classList.toggle('is-mac', app.isMac);
-  const glow = from?.style?.getPropertyValue('--glow');
-  if (glow) sheet.icon.style.setProperty('--glow', glow);
-  sheet.name.textContent = app.name;
-  sheet.subtitle.textContent = app.subtitle;
-  sheet.problem.textContent = app.problem;
-  sheet.summary.textContent = app.summary;
-  sheet.highlights.replaceChildren(...app.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
-  const date = app.released.slice(0, 7).replace('-', '.');
-  sheet.meta.replaceChildren(
-    ...[app.platform, app.price, app.genre, `${date} 公開`].map((t) => Object.assign(document.createElement('span'), { textContent: t })),
-  );
-  sheet.link.href = app.url;
-  sheet.link.textContent = `${app.isMac ? 'Mac App Store' : 'App Store'}で見る ↗`;
+  openAppId = String(app.id);
+  paintSheet(app);
   if (dialog.open) dialog.close();
   dialog.showModal();
   history.replaceState(null, '', `#app-${app.id}`);
@@ -81,9 +89,14 @@ const tiltBtn = document.getElementById('pg-tilt');
 const canTilt = !reducedMotion
   && 'DeviceOrientationEvent' in window
   && matchMedia('(pointer: coarse) and (hover: none)').matches;
+let tiltOn = false;
+const paintTilt = () => {
+  if (!canTilt) return;
+  tiltBtn.innerHTML = `<span aria-hidden="true">📱</span> ${tiltOn ? t('tilt.off') : t('tilt.on')}`;
+};
 if (canTilt) {
   tiltBtn.hidden = false;
-  let tiltOn = false;
+  paintTilt();
   const onTilt = (e) => {
     if (e.gamma == null) return;
     const angle = (screen.orientation?.angle ?? window.orientation ?? 0) | 0;
@@ -98,7 +111,7 @@ if (canTilt) {
       window.removeEventListener('deviceorientation', onTilt);
       playground.setTilt(0, 1);
       tiltOn = false;
-      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾けて遊ぶ';
+      paintTilt();
       return;
     }
     try {
@@ -108,7 +121,7 @@ if (canTilt) {
       }
       window.addEventListener('deviceorientation', onTilt);
       tiltOn = true;
-      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾きオフ';
+      paintTilt();
     } catch {
       tiltBtn.hidden = true;
     }
@@ -116,6 +129,30 @@ if (canTilt) {
 }
 
 initClinic({ reducedMotion, siteUrl });
+
+onLang(() => {
+  paintTilt();
+  if (dialog.open && openAppId) {
+    const app = byId.get(openAppId);
+    if (app) paintSheet(app);
+  }
+});
+
+const pathLinks = [...document.querySelectorAll('.paths a')];
+const markPath = () => {
+  if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
+  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
+  if (!clinic) return;
+  const inClinic = clinic.top < window.innerHeight * 0.45 && clinic.bottom > 80;
+  for (const link of pathLinks) {
+    const on = inClinic ? link.getAttribute('href') === '#clinic' : link.getAttribute('href') === '#play';
+    if (on) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+};
+markPath();
+window.addEventListener('scroll', markPath, { passive: true });
+onLang(markPath);
 
 if (location.hash.startsWith('#app-')) {
   const app = byId.get(location.hash.slice(5));
