@@ -4,7 +4,7 @@
 export const UI = {
   ja: {
     'meta.title': 'Eri — UXデザイナー / 使いにくさを 3分で見つけます',
-    'meta.desc': 'UXデザイナー Eri（EriAIDesign）。アプリやプロダクトの使いにくささを約3分で見つけて、直し方まで出します。下のアプリは、ひとりでデザインしてAIと組んで作った道具です。',
+    'meta.desc': 'UXデザイナー Eri（EriAIDesign）。アプリやプロダクトの使いにくささを約3分で見つけて、直し方まで出します。下のアプリはEriがひとりでデザインしAIと組んで作った道具です。',
     'meta.ogtitle': '使いにくさを 3分で見つけます — Eri / EriAIDesign',
     'meta.ogdesc': 'UXデザイナー Eri。散らかった画面を、UX診察で治してみて。',
     'meta.ogalt': '丸いアプリアイコンが並んだ、Eriのポートフォリオ',
@@ -28,7 +28,7 @@ export const UI = {
     'hero.name': 'Eri',
     'hero.l1': '使いにくさを',
     'hero.l2': '<span class="hero__hot">3分</span>で見つけます。',
-    'hero.lead': '下のアプリは、Eriがひとりでデザインして、<br class="br-lg">AIと組んで作った道具です。',
+    'hero.lead': '下のアプリはEriがひとりでデザインしAIと組んで作った道具です。',
     'hero.status': '2027年1月から リモートでお仕事受付',
     'hint.main': 'さわってみて',
     'hint.sub': 'poke · drag · fling',
@@ -102,7 +102,7 @@ export const UI = {
   },
   en: {
     'meta.title': 'Eri — UX designer / What\'s hard to use, found in 3 minutes',
-    'meta.desc': 'Eri (EriAIDesign) is a UX designer. She finds what\'s hard to use in an app or a product in about 3 minutes, and proposes the fix. The apps are tools she designed and built solo, with AI.',
+    'meta.desc': 'Eri (EriAIDesign) is a UX designer. She finds what\'s hard to use in an app or a product in about 3 minutes, and proposes the fix. The apps below are tools Eri designed on her own and built with AI.',
     'meta.ogtitle': 'What\'s hard to use, found in 3 minutes — Eri / EriAIDesign',
     'meta.ogdesc': 'Eri, UX designer. Try treating a messy screen in UX Clinic.',
     'meta.ogalt': 'Eri\'s portfolio, a pile of rounded app icons',
@@ -126,7 +126,7 @@ export const UI = {
     'hero.name': 'Eri',
     'hero.l1': 'What\'s hard to use,',
     'hero.l2': 'found in <span class="hero__hot">3 minutes</span>.',
-    'hero.lead': 'The apps below are tools she designed and built on her own, with AI.',
+    'hero.lead': 'The apps below are tools Eri designed on her own and built with AI.',
     'hero.status': 'Open for remote work from January 2027',
     'hint.main': 'Give it a poke',
     'hint.sub': 'drag · fling',
@@ -200,7 +200,7 @@ export const UI = {
   },
   zh: {
     'meta.title': 'Eri — UX 设计师 / 用不顺的地方，3 分钟就能找到',
-    'meta.desc': 'UX 设计师 Eri（EriAIDesign）。大约 3 分钟找出应用或产品里用不顺的地方，并提出改法。下面的应用是她一个人设计，和 AI 一起做出来的工具。',
+    'meta.desc': 'UX 设计师 Eri（EriAIDesign）。大约 3 分钟找出应用或产品里用不顺的地方，并提出改法。下面的应用是 Eri 一个人设计、和 AI 一起做出来的工具。',
     'meta.ogtitle': '用不顺的地方，3 分钟就能找到 — Eri / EriAIDesign',
     'meta.ogdesc': 'UX 设计师 Eri。来体验门诊，把一团乱的界面治一治。',
     'meta.ogalt': '圆角应用图标叠在一起，Eri 的作品集',
@@ -224,7 +224,7 @@ export const UI = {
     'hero.name': 'Eri',
     'hero.l1': '用不顺的地方，',
     'hero.l2': '<span class="hero__hot">3 分钟</span>就能找到。',
-    'hero.lead': '下面的应用是 Eri 一个人设计，和 AI 一起做出来的工具。',
+    'hero.lead': '下面的应用是 Eri 一个人设计、和 AI 一起做出来的工具。',
     'hero.status': '2027 年 1 月起接受远程工作',
     'hint.main': '戳一下',
     'hint.sub': '拖 · 甩',
