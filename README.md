@@ -1,6 +1,6 @@
 # EriAIDesign portfolio
 
-Static portfolio for Eri Takemiya (EriAIDesign). No build step and no runtime dependencies: open `index.html`, or serve the folder with any static host.
+Static portfolio for Eri (EriAIDesign). No build step and no runtime dependencies: open `index.html`, or serve the folder with any static host.
 
 ```bash
 python3 -m http.server 8080
