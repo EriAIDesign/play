@@ -564,6 +564,7 @@ export const PHRASE = {
     "再設定が終わるまで広告は出さない": "No ads until the reset is done",
     "「キャンセル」が大きく、「送信」が小さい": "“Cancel” is big, and “Send” is small",
     "送信を1つだけ強く。キャンセルは戻る文字に": "Make Send the only strong button. Cancel is a way back, in text",
+    "メールで再設定する": "Reset by email",
     "再設定": "Reset",
     "ログイン": "Log in",
     "メール欄を診る": "Check the email field",

@@ -1,4 +1,4 @@
-import { onLang, t, tf, tr, trHtml } from './i18n.js';
+import { onLang, t, tf, tr, trHtml } from './i18n.js?v=20261206d';
 
 const START_SCORE = 28;
 
@@ -117,7 +117,7 @@ const CASES = [
         title('contrast', '見出しを診る', 'お知らせ', '重要なお願いです'),
         swap('why', 'cx-fee', '説明文を診る', '本機能の利用には各種通知、関連情報、将来の機能追加に関するご案内への同意が必要となる場合があります。', '予約の1時間前に、この端末へ一度だけ知らせます'),
         btn('check', 'cx-check', 'おまけの同意を診る', '<span class="cx-check__box" aria-hidden="true"></span><span class="cx-check__text">お得情報も受け取る</span>'),
-        actions('priority', 'ボタンを診る', { weak: '許可する', loud: '許可しない', primary: '予約の通知だけ許可', later: '今はしない', pin: true }),
+        actions('priority', 'ボタンを診る', { weak: '許可する', loud: '許可しない', primary: '予約の通知だけ許可', later: '許可しない', pin: true }),
         swap('dismiss', 'cx-mini', '閉じるを診る', '×', '今はしない'),
       ].join('');
     },
@@ -183,7 +183,7 @@ const CASES = [
         btn('contrast', 'cx-slide', '説明文を診る', '<span class="cx-slide__art" aria-hidden="true"></span><span class="cx-title__text">はじめる</span><span class="cx-title__sub">スワイプしてね</span>'),
         swap('label', 'cx-fee', '導入文を診る', 'つぎへ', 'Tsumiki · 困ったことを、道具にします'),
         swap('progress', 'cx-dots', 'ページ位置を診る', '<i></i><i></i><i></i><i></i>', '2 / 4'),
-        actions('priority', 'ボタンを診る', { weak: '次へ', loud: '購入する', primary: '次へ', later: 'スキップ', pin: true }),
+        actions('priority', 'ボタンを診る', { weak: '次へ', loud: '購入する', primary: '次へ', later: '', pin: true }),
       ].join('');
     },
   },
@@ -245,9 +245,14 @@ const CASES = [
     ],
     mount() {
       return [
-        title('contrast', '見出しを診る', '再設定', 'ログイン'),
+        btn(
+          'contrast',
+          'cx-title',
+          '見出しを診る',
+          '<span class="cx-title__text"><span class="cx-when-bad">再設定</span><span class="cx-when-good">メールで再設定する</span></span><span class="cx-title__sub cx-when-bad">ログイン</span>',
+        ),
         field('label', 'メール欄を診る', { label: 'メールアドレス', ph: 'mail@', typed: 'mai@' }),
-        field('error', '入力エラーを診る', { label: 'メールアドレス', typed: 'mai@', error: '@より後ろを確認してください', shift: true }),
+        btn('error', 'cx-errnote', '入力エラーを診る', '<span class="cx-errnote__mark" aria-hidden="true">⚠︎</span><span class="cx-error">@より後ろを確認してください</span>'),
         swap('eye', 'cx-mini', '表示の切り替えを診る', '👁', 'パスワードを表示'),
         actions('priority', 'ボタンを診る', { weak: '送信', loud: 'キャンセル', primary: '再設定メールを送る', later: 'ログインに戻る', pin: true }),
         banner('banner', '広告を診る', { big: 'セキュリティソフトを購入', slim: '再設定が終わるまで広告は出さない', place: 'low' }),
@@ -319,21 +324,50 @@ export function initClinic({ reducedMotion, siteUrl }) {
     if (totalEl) totalEl.textContent = String(total);
   };
 
+  const pins = [];
+
+  const layoutPins = () => {
+    const b = screen.getBoundingClientRect();
+    const width = screen.clientWidth;
+    const height = screen.clientHeight;
+    const scaleX = b.width / width || 1;
+    const scaleY = b.height / height || 1;
+    const size = 26;
+    const pad = 8;
+    const placed = [];
+    for (const pin of pins) {
+      if (!pin.node.isConnected || !pin.el.isConnected) continue;
+      const rect = pin.el.getBoundingClientRect();
+      let x = (rect.right - b.left) / scaleX - 14;
+      let y = (rect.top - b.top) / scaleY + 2;
+      x = Math.min(Math.max(x, pad), width - size - pad);
+      y = Math.min(Math.max(y, 30), height - size - pad);
+      let guard = 0;
+      const hits = (px, py) => placed.some((p) => Math.abs(p.x - px) < size - 1 && Math.abs(p.y - py) < size - 1);
+      while (hits(x, y) && guard < 16) {
+        guard += 1;
+        const down = y + size + 3;
+        if (down <= height - size - pad) y = down;
+        else x = Math.max(pad, x - size - 3);
+      }
+      pin.node.style.left = `${x + size / 2}px`;
+      pin.node.style.top = `${y + size / 2}px`;
+      placed.push({ x, y });
+    }
+  };
+
   const pin = (el, n) => {
-    const s = screen.getBoundingClientRect();
-    const place = (node, rect) => {
-      node.style.left = `${Math.min(Math.max(rect.right - s.left - 8, 16), s.width - 16)}px`;
-      node.style.top = `${Math.min(Math.max(rect.top - s.top + 8, 16), s.height - 16)}px`;
-    };
     const p = document.createElement('span');
     p.className = 'cx-pin';
     p.textContent = n;
-    place(p, el.getBoundingClientRect());
     screen.appendChild(p);
+    pins.push({ el, node: p });
+    layoutPins();
+    requestAnimationFrame(layoutPins);
     setTimeout(() => {
       p.classList.add('is-done');
-      place(p, el.getBoundingClientRect());
-    }, 650);
+      layoutPins();
+    }, 720);
   };
 
   const puff = (el, text) => {
@@ -376,6 +410,7 @@ export function initClinic({ reducedMotion, siteUrl }) {
       if (gen !== generation) return;
       const wasAuto = auto;
       phone.classList.add('is-healed');
+      setTimeout(layoutPins, 1000);
       writeCert(time, wasAuto);
       cert.hidden = false;
       announce.textContent = tf('done.announce', { name, n, time });
@@ -408,7 +443,12 @@ export function initClinic({ reducedMotion, siteUrl }) {
     requestAnimationFrame(() => {
       if (gen !== generation) return;
       el.classList.add('is-fixed');
+      if (el.classList.contains('cx-banner')) {
+        const actions = el.parentElement?.querySelector(':scope > .cx-actions');
+        if (actions && actions.parentElement === el.parentElement) actions.before(el);
+      }
       clearFloats();
+      layoutPins();
     });
     const li = document.createElement('li');
     li.innerHTML = `<span class="chart__num" aria-hidden="true">${n}</span><span class="chart__problem"></span><span class="chart__fix"></span>`;
@@ -434,6 +474,7 @@ export function initClinic({ reducedMotion, siteUrl }) {
       const count = caseRoot.querySelectorAll(`[data-issue="${CSS.escape(issue.id)}"]`).length;
       if (count !== 1) throw new Error(`${current.id}: ${issue.id} mounted ${count}`);
     }
+    pins.length = 0;
     screen.querySelectorAll('.cx-pin, .cx-puff').forEach((n) => n.remove());
     phone.classList.remove('is-healed');
     cursor.classList.remove('is-on', 'is-tap');
