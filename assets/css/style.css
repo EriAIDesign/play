@@ -587,7 +587,7 @@ html[data-lang="en"] .hero__en { display: block; }
   background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card) 60%);
   border: 1px solid var(--line); box-shadow: var(--shadow);
 }
-.contact__card h2 { margin-top: 8px; }
+.contact__card h2 { margin-top: 8px; font-size: clamp(1.7rem, 6vw, 2.3rem); }
 .contact__lead { margin-top: 12px; color: var(--muted); }
 .contact__lead a { color: var(--ink); font-weight: 800; }
 .links { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
