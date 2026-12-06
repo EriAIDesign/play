@@ -477,6 +477,89 @@ html[data-lang="en"] .hero__en { display: block; }
 .certificate__main { font-size: 1.35rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.01em; line-break: strict; }
 .certificate__main strong { font-variant-numeric: tabular-nums; color: var(--accent-ink); }
 .certificate__tail { white-space: nowrap; }
+
+.cx-case { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+.cx-app { position: relative; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; min-width: 0; }
+.cx-static { font-size: 13px; font-weight: 800; color: #222; padding: 0 2px; }
+.cx.is-fixed .cx-title__text { font-size: 20px; font-weight: 800; color: #111; }
+.cx.is-fixed .cx-title__sub { font-size: 12px; color: #555; }
+.cx-field--shift { margin-left: auto; transform: rotate(0.7deg); }
+.cx-field.is-fixed { width: 100%; margin-left: 0; }
+.cx-field--ph .cx-typed { display: none; }
+.cx-field--ph.is-fixed .cx-label { max-height: 22px; opacity: 1; }
+.cx-field--ph.is-fixed .cx-ph { display: none; }
+.cx-field--ph.is-fixed .cx-typed { display: inline; }
+.cx-field--error .cx-input { border: 2px solid #ff3b30; }
+.cx-field--error.is-fixed .cx-label { max-height: 22px; opacity: 1; }
+.cx-field--error.is-fixed .cx-error { max-height: 48px; opacity: 1; }
+.cx-field--error.is-fixed .cx-input { background: #fff5f4; }
+.cx-actions--pin { margin-top: auto; }
+.cx-banner--high { top: 16%; }
+.cx-banner--low { top: auto; bottom: 28px; transform: rotate(1.4deg); }
+.cx-banner--inline {
+  position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 100%;
+  transform: rotate(-1deg); animation: none;
+}
+.cx-when-good { display: none; }
+.cx.is-fixed .cx-when-bad { display: none; }
+.cx.is-fixed .cx-when-good { display: block; }
+.cx-row {
+  display: flex; align-items: center; min-height: 40px; padding: 6px 8px; border-radius: 12px;
+  background: #fafafa; font-size: 13px; transform: rotate(-0.4deg);
+}
+.cx-row .cx-when-bad, .cx-row.is-fixed .cx-when-good {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px;
+}
+.cx-row.is-fixed { min-height: 44px; background: #fff; }
+.cx-row--danger.is-fixed .cx-when-good { color: #c4271c; font-weight: 800; }
+.cx-switch { width: 18px; height: 11px; border-radius: 99px; background: #ddd; flex: none; }
+.cx-switch--lg {
+  width: auto; min-width: 64px; height: 28px; background: #ececec; color: #222;
+  font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px;
+}
+.cx-mini { width: auto; max-width: 100%; align-self: flex-start; min-height: 36px; font-size: 9px; color: #cfcfcf; text-align: left; }
+.cx-mini.is-fixed { font-size: 14px; color: #1a4bcc; font-weight: 800; min-height: 44px; }
+.cx-stepper .cx-when-bad { display: inline-flex; align-items: center; gap: 4px; color: #ccc; }
+.cx-stepper i { font-style: normal; font-size: 8px; width: 10px; height: 10px; border: 1px solid #eee; border-radius: 2px; display: grid; place-items: center; }
+.cx-stepper.is-fixed .cx-when-good { font-weight: 800; font-size: 16px; color: #111; }
+.cx-fee .cx-when-bad { color: #bdbdbd; font-size: 13px; }
+.cx-fee .cx-when-bad b { color: #222; font-size: 15px; }
+.cx-fee small { font-size: 9px; color: #d2d2d2; margin-left: 4px; font-weight: 700; }
+.cx-fee.is-fixed .cx-when-good { font-weight: 800; font-size: 15px; color: #111; }
+.cx-chips .cx-when-bad { display: flex; gap: 4px; flex-wrap: wrap; }
+.cx-chip { font-size: 8px; color: #ccc; padding: 1px 4px; border: 1px solid #eee; border-radius: 99px; }
+.cx-chips.is-fixed { min-height: 44px; }
+.cx-chips.is-fixed .cx-when-good {
+  display: inline-flex; align-items: center; font-size: 13px; font-weight: 800; color: #111;
+  padding: 8px 12px; background: #f3f6ff; border-radius: 999px;
+}
+.cx-result { text-align: left; padding: 8px 10px; border-radius: 12px; background: #fafafa; font-size: 13px; }
+.cx-result__k { font-size: 9px; color: #ddd; margin-right: 4px; }
+.cx-result__ad { font-size: 11px; font-weight: 800; color: #c7341a; margin-right: 6px; }
+.cx-cal { min-height: 44px; }
+.cx-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cx-cal__grid i { font-style: normal; font-size: 8px; line-height: 12px; text-align: center; color: #cfcfcf; }
+.cx-cal.is-fixed .cx-when-good { font-size: 16px; font-weight: 800; color: #111; }
+.cx-times .cx-when-bad { display: flex; gap: 4px; flex-wrap: wrap; }
+.cx-times i { font-style: normal; font-size: 11px; padding: 2px 4px; border-radius: 6px; color: #bbb; }
+.cx-times i.is-red { border: 2px solid #ff3b30; color: #ff3b30; }
+.cx-times.is-fixed .cx-when-good { font-weight: 800; color: #111; }
+.cx-dots .cx-when-bad { display: flex; gap: 3px; justify-content: center; }
+.cx-dots i { width: 4px; height: 4px; border-radius: 50%; background: #e5e5e5; display: block; }
+.cx-dots.is-fixed .cx-when-good { font-weight: 800; text-align: center; color: #111; }
+.cx-slide { display: grid; gap: 4px; justify-items: center; }
+.cx-slide__art { width: 64px; height: 64px; border-radius: 22px; background: linear-gradient(135deg, #ffd7c8, #ff5a36); }
+.cx-skip {
+  position: absolute; top: 0; right: 0; z-index: 5; width: auto; min-width: 44px; min-height: 32px;
+  font-size: 9px; color: #dedede; text-align: right;
+}
+.cx-skip.is-fixed { position: relative; top: auto; right: auto; color: #333; font-size: 13px; font-weight: 800; text-align: left; min-height: 44px; }
+.cx-code { font-size: 9px; color: #e0e0e0; font-family: ui-monospace, monospace; text-align: left; }
+.cx-code.is-fixed { font-family: inherit; }
+.cx-steps__bad { font-size: 11px; color: #c8c8c8; letter-spacing: 0.04em; }
+.cx-steps.is-fixed .cx-steps__good { font-weight: 800; font-size: 15px; color: #111; }
+.cx.is-fixed .cx-when-bad { display: none !important; }
+.cx-row.is-fixed .cx-when-good { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
 .certificate__note { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
 .certificate__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 

@@ -1,5 +1,9 @@
 import { APP_COPY, PHRASE, UI } from './copy.js';
 
+const phraseKeys = {
+  en: Object.keys(PHRASE.en).sort((a, b) => b.length - a.length),
+};
+
 const KEY = 'eri-lang';
 const LANGS = ['ja', 'en', 'ai'];
 const SITE = 'https://eriaidesign.github.io/play/';
@@ -28,6 +32,24 @@ export function tr(value) {
   if (L === 'ja' || value == null) return value;
   const table = PHRASE[L];
   return Object.prototype.hasOwnProperty.call(table, value) ? table[value] : value;
+}
+
+export function trHtml(html) {
+  const L = textLang();
+  if (L === 'ja' || !html) return html;
+  const table = PHRASE[L];
+  const keys = phraseKeys[L];
+  if (!keys) return html;
+  let out = html;
+  const tokens = [];
+  keys.forEach((key, i) => {
+    if (!key || !out.includes(key)) return;
+    const token = `\u0000${i}\u0000`;
+    tokens.push([token, table[key]]);
+    out = out.split(key).join(token);
+  });
+  for (const [token, value] of tokens) out = out.split(token).join(value);
+  return out;
 }
 
 function apps() {

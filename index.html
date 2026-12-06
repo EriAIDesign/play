@@ -101,7 +101,7 @@
       <div class="section__head">
         <p class="eyebrow">Signature toy · UX Clinic</p>
         <h2 id="clinic-title"><span data-i18n="clinic.title">UX診察</span> <span class="clinic__steth" aria-hidden="true">🩺</span></h2>
-        <p class="section__lead" data-i18n-html="clinic.lead">Eriは、サイトの使いにくいところを約3分で見つけて改善案まで出します。<br class="br-lg">下の「ダメな登録画面」をタップして、あやしいところを治してみてください。</p>
+        <p class="section__lead" data-i18n-html="clinic.lead">Eriは、サイトの使いにくいところを約3分で見つけて改善案まで出します。<br class="br-lg">下の画面をタップして、あやしいところを治してみてください。</p>
       </div>
 
       <div class="clinic__stage">
@@ -121,6 +121,7 @@
             <div class="phone__notch" aria-hidden="true"></div>
             <div class="phone__screen" id="cx-screen">
               <div class="cx-bar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+              <div id="cx-case">
               <button class="cx cx-logo" type="button" data-decoy="ロゴ">
                 <span class="cx-logo__mark" aria-hidden="true">✿</span> Tsumiki
               </button>
@@ -152,6 +153,7 @@
                 <span class="cx-banner__x" aria-hidden="true">×</span>
                 <span class="cx-banner__slim" data-i18n="cx.banner.slim">🎉 クーポンは登録後に届きます</span>
               </button>
+              </div>
               <div class="cx-healed" aria-hidden="true" data-i18n="healed">✨ 整いました</div>
             </div>
             <div class="cx-cursor" id="cx-cursor" aria-hidden="true">🩺</div>
@@ -164,7 +166,7 @@
         </div>
 
         <div class="clinic__chart">
-          <h3 class="chart__title"><span data-i18n="chart.title">カルテ</span> <span lang="en" data-i18n="chart.gloss">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / 6</span></h3>
+          <h3 class="chart__title"><span data-i18n="chart.title">カルテ</span> <span lang="en" data-i18n="chart.gloss">Chart</span> <span class="chart__count"><span id="cx-found">0</span> / <span id="cx-total">6</span></span></h3>
           <ol class="chart__list" id="cx-list" aria-live="polite"></ol>
           <p class="chart__empty" id="cx-empty" data-i18n="chart.empty">まだ所見はありません。画面のあやしいところをタップ。</p>
 
