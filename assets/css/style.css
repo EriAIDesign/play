@@ -36,7 +36,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h, 128px) + 12px); }
-html[lang="ja"] body { word-break: auto-phrase; }
+body { word-break: auto-phrase; }
 html[lang="zh-Hans"] body {
   font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans", "Noto Sans CJK SC", "WenQuanYi Micro Hei", var(--font);
 }
