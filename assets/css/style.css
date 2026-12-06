@@ -209,28 +209,59 @@ html[data-lang="ai"] .dock-hold { display: none; }
   max-width: 1280px; margin: 0 auto;
 }
 @media (min-width: 960px) {
-  :root { --hero-play: min(520px, 42vw); }
+  :root {
+    --frame: 1240px;
+    --inset: max(32px, calc((100vw - var(--frame)) / 2));
+    --hero-gap: 64px;
+    --hero-right: 0.48;
+  }
   .topbar {
     flex-direction: row; align-items: center; justify-content: space-between;
-    gap: 24px; padding-top: 8px; padding-bottom: 0;
+    gap: 32px;
+    padding: 18px var(--inset) 14px;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
   }
-  .topbar__row { flex: 0 1 auto; justify-content: flex-start; gap: 20px; flex-wrap: nowrap; }
-  .lang { width: auto; margin-left: auto; align-self: center; }
-  .lang button { min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; }
+  .topbar__row { flex: 0 1 auto; justify-content: flex-start; gap: 28px; flex-wrap: nowrap; }
+  .brand { font-size: 1rem; }
+  .topnav { font-size: 0.94rem; gap: 2px; }
+  .topnav a { padding: 8px 14px; }
+  .lang { width: auto; margin-left: auto; align-self: center; gap: 2px; }
+  .lang button {
+    min-height: 46px; padding: 0 16px 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.92rem;
+  }
   .hero {
-    grid-template-columns: minmax(0, 1fr) var(--hero-play);
+    width: 100%; max-width: none; min-height: 0;
+    grid-template-columns: minmax(0, 1fr) calc((100% - var(--hero-gap)) * var(--hero-right));
     grid-template-areas: "copy paths" "copy play";
-    align-items: start; max-width: none; min-height: 0;
-    column-gap: 36px; row-gap: 10px;
-    padding-top: 12px; padding-bottom: 4px;
+    align-items: stretch;
+    column-gap: var(--hero-gap); row-gap: 18px;
+    padding: 44px var(--inset) 164px;
   }
-  .hero__copy { grid-area: copy; }
-  .hero .paths { grid-area: paths; align-self: start; margin: 0; border-radius: 999px; padding: 4px; }
-  .hero .paths a { min-height: 44px; border-radius: 999px; white-space: nowrap; font-size: 0.92rem; padding: 8px 16px; }
+  .hero__copy {
+    grid-area: copy;
+    display: flex; flex-direction: column; align-self: start;
+  }
+  .hero__note { margin-top: 0; }
+  .hero .paths {
+    grid-area: paths; align-self: start; width: 100%; margin: 0;
+    border-radius: 999px; padding: 5px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 10px 28px -18px rgba(40, 30, 20, 0.28);
+  }
+  .hero .paths a {
+    min-height: 48px; border-radius: 999px; white-space: nowrap;
+    font-size: 0.98rem; padding: 8px 18px;
+  }
   .playground-wrap { grid-area: play; }
-  .dock { left: auto; right: var(--pad); width: var(--hero-play); }
-  #clinic { padding-top: 20px; }
-  #clinic .section__head { max-width: 640px; }
+  .dock {
+    left: auto; right: var(--inset);
+    width: calc((min(var(--frame), 100vw - 2 * var(--inset)) - var(--hero-gap)) * var(--hero-right));
+  }
+  .section { max-width: none; margin: 0; padding-left: var(--inset); padding-right: var(--inset); }
+  #clinic { padding-top: 12px; }
+  #clinic .section__head { max-width: 36rem; }
+  .footer { max-width: none; padding-left: var(--inset); padding-right: var(--inset); }
 }
 .hero__role {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em;
@@ -247,7 +278,12 @@ html[data-lang="ai"] .dock-hold { display: none; }
   line-height: 1.22; font-weight: 700; letter-spacing: -0.035em;
 }
 @media (min-width: 960px) {
-  .hero__title { font-size: clamp(2.15rem, 3.4vw, 3.35rem); }
+  .hero__role { margin-bottom: 14px; }
+  .hero__name { font-size: 2.05rem; }
+  .hero__title {
+    font-size: clamp(3rem, 3.9vw, 4.05rem);
+    line-height: 1.14; letter-spacing: -0.045em;
+  }
 }
 .hero__title .line { display: block; }
 .hero__hot { color: var(--accent-ink); }
@@ -293,7 +329,6 @@ html[data-lang="ai"] .dock-hold { display: none; }
   .hero__status { margin-top: 12px; }
   .playground { height: 300px; }
 }
-@media (min-width: 960px) { .playground { height: clamp(320px, calc(100svh - 420px), 500px); } }
 
 .playground__hint {
   position: absolute; left: 16px; top: 14px;
@@ -848,4 +883,29 @@ html[lang="en"] span[lang="en"].gloss { display: none; }
   .reveal { opacity: 1; transform: none; }
   .playground { touch-action: auto; }
   .jelly { touch-action: manipulation; cursor: pointer; }
+}
+
+/* Desktop polish. Kept last so it wins over the base component rules. */
+@media (min-width: 960px) {
+  .hero__lead { margin-top: 28px; max-width: 22em; font-size: 1.06rem; line-height: 1.75; }
+  .hero__status { margin-top: 26px; padding: 9px 16px; font-size: 0.9rem; }
+  .playground {
+    height: clamp(268px, 30vh, 320px);
+    border-radius: 36px;
+    border-color: color-mix(in srgb, var(--ink) 8%, transparent);
+    background:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0) 0 0 / 26px 26px,
+      radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 46%),
+      linear-gradient(180deg, var(--card), color-mix(in srgb, var(--bg-2) 55%, var(--card)));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, white 50%, transparent),
+      0 30px 54px -34px rgba(40, 28, 16, 0.34);
+  }
+  .playground__hint { font-weight: 500; font-size: 0.95rem; top: 20px; left: 22px; }
+  .playground__hint small { font-weight: 400; }
+  .pg-tools { margin-top: 16px; }
+  .playground-wrap .chip { font-weight: 500; box-shadow: none; min-height: 40px; }
+  .pg-count, .pg-count span { font-weight: 500; }
+  .section { max-width: none; margin: 0; padding-left: var(--inset); padding-right: var(--inset); }
+  .footer { max-width: none; padding-left: var(--inset); padding-right: var(--inset); }
 }
