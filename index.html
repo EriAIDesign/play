@@ -65,6 +65,19 @@
       <button type="button" role="radio" data-lang="zh" aria-checked="false">中文</button>
       <button type="button" role="radio" data-lang="ai" aria-checked="false" title="for AI agents &amp; recruiters' bots">AI</button>
     </div>
+    <div class="dock" id="dock" hidden>
+      <nav class="dock__switch" data-i18n-aria="path.label" aria-label="このサイトでできること">
+        <a href="#play">
+          <span class="dock__full" data-i18n="path.play.dock">アプリのアイコンで遊ぶ</span>
+          <span class="dock__short" data-i18n="path.play.short">アイコンで遊ぶ</span>
+        </a>
+        <a class="dock__go" href="#clinic">
+          <span class="dock__full" data-i18n="path.clinic.dock">UX診察をやってみる</span>
+          <span class="dock__short" data-i18n="path.clinic.short">UX診察</span>
+        </a>
+      </nav>
+      <button class="to-top" type="button" id="to-top" data-i18n-aria="top.aria" aria-label="ページの先頭へ"><span aria-hidden="true">↑</span></button>
+    </div>
   </header>
 
   <main id="main">
@@ -75,7 +88,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__copy">
         <nav class="paths" data-i18n-aria="path.label" aria-label="このサイトでできること">
-          <a href="#play" data-i18n-html="path.play">アプリで遊ぶ</a>
+          <a href="#play" data-i18n-html="path.play">アプリの<br class="br-sm">アイコンで遊ぶ</a>
           <a class="paths__go" href="#clinic" data-i18n-html="path.clinic">UX診察を<br>やってみる</a>
         </nav>
         <p class="hero__role" data-i18n="hero.role">UXデザイナー Eri</p>

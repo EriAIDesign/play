@@ -138,8 +138,13 @@ onLang(() => {
   }
 });
 
-const pathLinks = [...document.querySelectorAll('.paths a')];
-const markPath = () => {
+const dock = document.getElementById('dock');
+const heroPaths = document.querySelector('.hero .paths');
+const topbar = document.querySelector('.topbar');
+const toTop = document.getElementById('to-top');
+const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
+
+function markPath() {
   if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
   const clinic = document.getElementById('clinic')?.getBoundingClientRect();
   if (!clinic) return;
@@ -149,10 +154,37 @@ const markPath = () => {
     if (on) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-};
-markPath();
-window.addEventListener('scroll', markPath, { passive: true });
-onLang(markPath);
+}
+
+function syncDock() {
+  if (!dock || !heroPaths || !topbar) return;
+  const ai = document.documentElement.dataset.lang === 'ai';
+  const headerBottom = topbar.getBoundingClientRect().bottom;
+  const pathsBottom = heroPaths.getBoundingClientRect().bottom;
+  let show = false;
+  if (!ai) {
+    if (dock.hidden) show = pathsBottom <= headerBottom + 1;
+    else {
+      const dockH = dock.getBoundingClientRect().height;
+      show = pathsBottom <= headerBottom - dockH - 8 + 1;
+    }
+  }
+  dock.hidden = !show;
+  document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
+  markPath();
+}
+
+syncDock();
+window.addEventListener('scroll', syncDock, { passive: true });
+window.addEventListener('resize', syncDock);
+window.addEventListener('load', syncDock);
+onLang(syncDock);
+
+toTop?.addEventListener('click', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  document.querySelector('.brand')?.focus({ preventScroll: true });
+});
 
 if (location.hash.startsWith('#app-')) {
   const app = byId.get(location.hash.slice(5));

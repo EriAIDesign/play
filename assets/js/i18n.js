@@ -142,7 +142,7 @@ export function buildAiText() {
     'note: same facts as the page. no email, no street address.',
     '',
     '## paths',
-    `- play_with_apps: ${SITE}#play`,
+    `- play_with_app_icons: ${SITE}#play`,
     `- ux_clinic: ${SITE}#clinic`,
     '',
     'summary: Eri is a UX designer. The apps on this page are tools she designed and built solo, with AI.',

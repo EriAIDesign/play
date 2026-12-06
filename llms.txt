@@ -8,7 +8,7 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 
 ## Paths
 
-- [Play with the apps](https://eriaidesign.github.io/play/#play): poke, drag, and fling the app icons
+- [Play with the app icons](https://eriaidesign.github.io/play/#play): poke, drag, and fling the app icons
 - [UX Clinic](https://eriaidesign.github.io/play/#clinic): a toy diagnosis of messy UI, the same kind of pass Eri does on a real site in about 3 minutes
 
 ## Skills
