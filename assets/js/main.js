@@ -138,36 +138,84 @@ onLang(() => {
   }
 });
 
+const dock = document.getElementById('dock');
+const heroPaths = document.querySelector('.hero .paths');
 const topbar = document.querySelector('.topbar');
 const toTop = document.getElementById('to-top');
+const pathLinks = [...document.querySelectorAll('.paths a, .dock__switch a')];
+let pathObserver;
+let picked = null;
+
+function sectionInView() {
+  if (!topbar) return null;
+  const line = topbar.offsetHeight + 72;
+  const play = document.getElementById('play')?.getBoundingClientRect();
+  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
+  if (clinic && clinic.top <= line && clinic.bottom > line) return 'clinic';
+  if (play && play.top <= line) return 'play';
+  return null;
+}
+
+function markPath() {
+  if (document.documentElement.dataset.lang === 'ai' || !pathLinks.length) return;
+  const seen = sectionInView();
+  if (seen) picked = null;
+  const active = seen || picked;
+  for (const link of pathLinks) {
+    const on = active && link.getAttribute('href') === `#${active}`;
+    if (on) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
 
 function setBarHeight() {
   if (!topbar) return;
   document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
 }
 
-function setToTop(on) {
-  if (!toTop) return;
-  toTop.classList.toggle('is-on', on);
-  toTop.setAttribute('aria-hidden', on ? 'false' : 'true');
-  if ('inert' in toTop) toTop.inert = !on;
+function setDock(on) {
+  if (!dock) return;
+  dock.classList.toggle('is-on', on);
+  dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+  if ('inert' in dock) dock.inert = !on;
+}
+
+function watchPaths() {
+  pathObserver?.disconnect();
+  if (!dock || !heroPaths || !topbar || !('IntersectionObserver' in window)) return;
+  const headerH = topbar.offsetHeight;
+  pathObserver = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+    const ai = document.documentElement.dataset.lang === 'ai';
+    const goneUp = !entry.isIntersecting && entry.boundingClientRect.bottom <= headerH + 1;
+    setDock(goneUp && !ai);
+  }, { rootMargin: `-${headerH}px 0px 0px 0px`, threshold: 0 });
+  pathObserver.observe(heroPaths);
 }
 
 setBarHeight();
-setToTop(window.scrollY > 640);
+setDock(false);
+watchPaths();
+markPath();
 if ('ResizeObserver' in window && topbar) {
-  new ResizeObserver(setBarHeight).observe(topbar);
+  new ResizeObserver(() => { setBarHeight(); watchPaths(); }).observe(topbar);
 } else {
-  window.addEventListener('resize', setBarHeight);
+  window.addEventListener('resize', () => { setBarHeight(); watchPaths(); });
 }
-let scrollTick = 0;
-window.addEventListener('scroll', () => {
-  if (scrollTick) return;
-  scrollTick = requestAnimationFrame(() => {
-    scrollTick = 0;
-    setToTop(window.scrollY > 640);
+if ('IntersectionObserver' in window) {
+  const sectionIO = new IntersectionObserver(() => markPath(), { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  for (const id of ['play', 'clinic']) {
+    const el = document.getElementById(id);
+    if (el) sectionIO.observe(el);
+  }
+}
+for (const link of pathLinks) {
+  link.addEventListener('click', () => {
+    picked = link.getAttribute('href') === '#clinic' ? 'clinic' : 'play';
+    markPath();
   });
-}, { passive: true });
+}
+onLang(() => { setDock(false); watchPaths(); markPath(); });
 
 toTop?.addEventListener('click', () => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -186,6 +234,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     }
-  }, { rootMargin: '0px 0px 0px 0px' });
+  }, { rootMargin: '0px 0px -8% 0px' });
   targets.forEach((t) => { t.classList.add('reveal'); io.observe(t); });
 }
