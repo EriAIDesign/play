@@ -159,7 +159,7 @@ export function buildAiText() {
     'handle: @EriAIDesign',
     '',
     '## skills',
-    '- UX diagnosis and a concrete fix, in about 3 minutes',
+    '- Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.',
     '- Information architecture',
     '- User flows',
     '- Design systems',

@@ -1,6 +1,6 @@
 # Eri
 
-> UX designer. Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.
+> Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.
 
 Eri (EriAIDesign) is a UX designer. The apps on this page are tools she designed and built solo, with AI. Freelance since 2012. Eight apps shipped.
 
@@ -15,7 +15,7 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 
 ## Skills
 
-- UX diagnosis and a concrete fix, in about 3 minutes
+- Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.
 - Information architecture
 - User flows
 - Design systems
