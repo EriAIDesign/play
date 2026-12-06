@@ -150,13 +150,11 @@ let stickUntil = 0;
 function sectionInView() {
   if (!topbar) return null;
   const headerH = topbar.offsetHeight;
-  const paths = heroPaths?.getBoundingClientRect();
-  if (paths && paths.bottom > headerH + 4) return null;
-  const line = Math.max(headerH + 48, Math.min(window.innerHeight * 0.42, headerH + 280));
-  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
-  if (clinic && clinic.top <= line && clinic.bottom > headerH) return 'clinic';
   const play = document.getElementById('play')?.getBoundingClientRect();
-  if (play && play.bottom > headerH) return 'play';
+  const arrived = headerH + Math.min(220, window.innerHeight * 0.42);
+  if (play && play.top <= arrived && play.bottom > headerH + 8) return 'play';
+  const clinic = document.getElementById('clinic')?.getBoundingClientRect();
+  if (clinic && clinic.bottom > headerH + 8) return 'clinic';
   return null;
 }
 
