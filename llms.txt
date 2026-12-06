@@ -38,5 +38,4 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 - X: https://x.com/EriAIDesign
 - GitHub: https://github.com/EriAIDesign
 - App Store: https://apps.apple.com/jp/developer/eri-takemiya/id1880592105
-- Support and privacy: https://eriaidesign.github.io/
 - Portfolio: https://eriaidesign.github.io/play/

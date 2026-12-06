@@ -179,7 +179,6 @@ export function buildAiText() {
   lines.push('- X: https://x.com/EriAIDesign');
   lines.push('- GitHub: https://github.com/EriAIDesign');
   lines.push('- App Store: https://apps.apple.com/jp/developer/eri-takemiya/id1880592105');
-  lines.push('- Support and privacy: https://eriaidesign.github.io/');
   lines.push(`- Portfolio: ${SITE}`);
   return lines.join('\n');
 }
