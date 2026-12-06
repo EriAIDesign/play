@@ -1,5 +1,6 @@
 import { initPlayground } from './playground.js';
 import { initClinic } from './clinic.js';
+import { appFields, initI18n, onLang, t } from './i18n.js';
 
 const apps = JSON.parse(document.getElementById('apps-data').textContent);
 const byId = new Map(apps.map((a) => [String(a.id), a]));
@@ -19,25 +20,31 @@ const sheet = {
   link: document.getElementById('sheet-link'),
 };
 let returnFocus = null;
+let currentApp = null;
 
-function openApp(app, from) {
-  returnFocus = from ?? document.activeElement;
+function fillSheet(app, from) {
+  const fields = appFields(app);
   sheet.icon.src = app.icon;
-  sheet.icon.alt = `${app.name}のアイコン`;
+  sheet.icon.alt = fields.iconAlt;
   sheet.icon.classList.toggle('is-mac', app.isMac);
   const glow = from?.style?.getPropertyValue('--glow');
   if (glow) sheet.icon.style.setProperty('--glow', glow);
   sheet.name.textContent = app.name;
-  sheet.subtitle.textContent = app.subtitle;
-  sheet.problem.textContent = app.problem;
-  sheet.summary.textContent = app.summary;
-  sheet.highlights.replaceChildren(...app.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
-  const date = app.released.slice(0, 7).replace('-', '.');
+  sheet.subtitle.textContent = fields.subtitle;
+  sheet.problem.textContent = fields.problem;
+  sheet.summary.textContent = fields.summary;
+  sheet.highlights.replaceChildren(...fields.highlights.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
   sheet.meta.replaceChildren(
-    ...[app.platform, app.price, app.genre, `${date} 公開`].map((t) => Object.assign(document.createElement('span'), { textContent: t })),
+    ...fields.meta.map((label) => Object.assign(document.createElement('span'), { textContent: label })),
   );
   sheet.link.href = app.url;
-  sheet.link.textContent = `${app.isMac ? 'Mac App Store' : 'App Store'}で見る ↗`;
+  sheet.link.textContent = `${fields.store} ↗`;
+}
+
+function openApp(app, from) {
+  currentApp = app;
+  returnFocus = from ?? document.activeElement;
+  fillSheet(app, from);
   if (dialog.open) dialog.close();
   dialog.showModal();
   history.replaceState(null, '', `#app-${app.id}`);
@@ -78,12 +85,13 @@ if (reducedMotion) shakeBtn.hidden = true;
 shakeBtn.addEventListener('click', () => playground.shake());
 
 const tiltBtn = document.getElementById('pg-tilt');
+const tiltLabel = document.getElementById('pg-tilt-label');
+let tiltOn = false;
 const canTilt = !reducedMotion
   && 'DeviceOrientationEvent' in window
   && matchMedia('(pointer: coarse) and (hover: none)').matches;
 if (canTilt) {
   tiltBtn.hidden = false;
-  let tiltOn = false;
   const onTilt = (e) => {
     if (e.gamma == null) return;
     const angle = (screen.orientation?.angle ?? window.orientation ?? 0) | 0;
@@ -98,7 +106,7 @@ if (canTilt) {
       window.removeEventListener('deviceorientation', onTilt);
       playground.setTilt(0, 1);
       tiltOn = false;
-      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾けて遊ぶ';
+      tiltLabel.textContent = t('tilt.on');
       return;
     }
     try {
@@ -108,7 +116,7 @@ if (canTilt) {
       }
       window.addEventListener('deviceorientation', onTilt);
       tiltOn = true;
-      tiltBtn.innerHTML = '<span aria-hidden="true">📱</span> 傾きオフ';
+      tiltLabel.textContent = t('tilt.off');
     } catch {
       tiltBtn.hidden = true;
     }
@@ -116,6 +124,12 @@ if (canTilt) {
 }
 
 initClinic({ reducedMotion, siteUrl });
+
+onLang(() => {
+  if (currentApp && dialog.open) fillSheet(currentApp);
+  if (tiltOn && tiltLabel) tiltLabel.textContent = t('tilt.off');
+});
+initI18n();
 
 if (location.hash.startsWith('#app-')) {
   const app = byId.get(location.hash.slice(5));

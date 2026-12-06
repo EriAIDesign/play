@@ -1,3 +1,5 @@
+import { onLang, t, tf, tr } from './i18n.js';
+
 const ISSUES = {
   banner: { problem: '割り込みバナーが入力欄を隠している', fix: '閉じるボタンに頼らず、入力の邪魔をしない位置に小さく置く' },
   contrast: { problem: '見出しが薄くて読めない（コントラスト比 約1.6:1）', fix: '文字と背景のコントラストを4.5:1以上に' },
@@ -28,6 +30,7 @@ export function initClinic({ reducedMotion, siteUrl }) {
   const els = [...screen.querySelectorAll('.cx')];
 
   let found = [];
+  let lastAuto = false;
   let t0 = 0;
   let timerRaf = 0;
   let finalMs = 0;
@@ -47,6 +50,23 @@ export function initClinic({ reducedMotion, siteUrl }) {
     if (t0) return;
     t0 = performance.now();
     if (!reducedMotion) tick();
+  };
+
+  const writeCert = () => {
+    const time = fmt(finalMs);
+    document.querySelector('.certificate__main').innerHTML = tf('cert.line', { n: ORDER.length, time });
+    $('cx-cert-note').textContent = lastAuto ? t('cert.note.auto') : t('cert.note.manual');
+    const text = lastAuto ? tf('share.auto', { time }) : tf('share.manual', { time });
+    $('cx-share').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(`${siteUrl}#clinic`)}`;
+  };
+
+  const paintChart = () => {
+    [...list.children].forEach((li, i) => {
+      const issue = ISSUES[found[i]];
+      if (!issue) return;
+      li.querySelector('.chart__problem').textContent = tr(issue.problem);
+      li.querySelector('.chart__fix').textContent = tr(issue.fix);
+    });
   };
 
   const setScore = () => {
@@ -91,14 +111,14 @@ export function initClinic({ reducedMotion, siteUrl }) {
     const key = el.dataset.issue;
     startTimer();
     if (!key) {
-      puff(el, '異常なし 👌');
+      puff(el, t('puff.clear'));
       el.classList.remove('is-probe');
       void el.offsetWidth;
       el.classList.add('is-probe');
       return;
     }
     if (found.includes(key)) {
-      puff(el, '治療ずみ ✓');
+      puff(el, t('puff.done'));
       return;
     }
     found.push(key);
@@ -112,13 +132,15 @@ export function initClinic({ reducedMotion, siteUrl }) {
     });
 
     const { problem, fix } = ISSUES[key];
+    const problemText = tr(problem);
+    const fixText = tr(fix);
     const li = document.createElement('li');
     li.innerHTML = `<span class="chart__num" aria-hidden="true">${n}</span><span class="chart__problem"></span><span class="chart__fix"></span>`;
-    li.querySelector('.chart__problem').textContent = problem;
-    li.querySelector('.chart__fix').textContent = fix;
+    li.querySelector('.chart__problem').textContent = problemText;
+    li.querySelector('.chart__fix').textContent = fixText;
     list.appendChild(li);
     empty.hidden = true;
-    announce.textContent = `所見${n}：${problem}。改善：${fix}`;
+    announce.textContent = tf('found.line', { n, problem: problemText, fix: fixText });
     setScore();
 
     if (found.length === ORDER.length) finish();
@@ -128,21 +150,14 @@ export function initClinic({ reducedMotion, siteUrl }) {
     finalMs = performance.now() - t0;
     cancelAnimationFrame(timerRaf);
     timeEl.textContent = fmt(finalMs);
+    lastAuto = auto;
     setTimeout(() => {
       phone.classList.add('is-healed');
-      const time = fmt(finalMs);
-      $('cx-cert-time').textContent = time;
-      $('cx-cert-note').textContent = auto
-        ? 'これがEriのやり方。本番では、サイトまるごとを約3分で。'
-        : 'Eriの本番は、サイトまるごとを約3分で。';
-      const text = auto
-        ? `Eriのポートフォリオで「UX診察」を見てきた🩺\nダメな登録画面が${time}で治っていく…\n#UX診察 @EriAIDesign`
-        : `UX診察で、ダメな登録画面の問題を6つ ${time} で治療しました🩺\nあなたは何秒？\n#UX診察 @EriAIDesign`;
-      $('cx-share').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(`${siteUrl}#clinic`)}`;
+      writeCert();
       cert.hidden = false;
-      announce.textContent = `診察完了。6つの問題を${time}で治療しました。`;
+      announce.textContent = tf('done.announce', { time: fmt(finalMs) });
       autoBtn.disabled = false;
-      if (!auto) cert.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      if (!lastAuto) cert.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
       auto = false;
     }, 500);
   };
@@ -214,6 +229,11 @@ export function initClinic({ reducedMotion, siteUrl }) {
       await wait(380);
     }
     cursor.classList.remove('is-on');
+  });
+
+  onLang(() => {
+    paintChart();
+    if (finalMs) writeCert();
   });
 
   setScore();
