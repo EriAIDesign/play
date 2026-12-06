@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", sans-serif;
+    background: #f5f1ea;
+    color: #18171c;
+    display: flex;
+    overflow: hidden;
+  }
+  .copy { width: 760px; padding: 70px 8px 70px 68px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+  .dot { width: 22px; height: 22px; border-radius: 7px; background: #ff5a36; box-shadow: inset -3px -4px 0 rgba(0,0,0,.15), inset 3px 3px 0 rgba(255,255,255,.5); }
+  .kicker { margin-top: 48px; color: #c7341a; font-weight: 800; letter-spacing: .08em; font-size: 18px; }
+  h1 { margin: 12px 0 0; font-size: 52px; line-height: 1.28; letter-spacing: -0.04em; font-weight: 800; }
+  h1 span { display: block; color: #c7341a; }
+  p { margin: 22px 0 0; font-size: 24px; line-height: 1.55; color: #57535e; font-weight: 600; }
+  .pile { position: relative; flex: 1; }
+  .ic {
+    position: absolute; width: 150px; height: 150px; border-radius: 36px;
+    box-shadow: 0 18px 28px -16px rgba(40,30,20,.55), inset 0 0 0 1px rgba(255,255,255,.35);
+    background: #fff;
+  }
+  .ic img { width: 100%; height: 100%; border-radius: inherit; display: block; }
+  .ic::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 70% at 28% 0%, rgba(255,255,255,.55), transparent 55%);
+  }
+  .a { left: 36px; top: 64px; transform: rotate(-8deg); }
+  .b { left: 196px; top: 28px; transform: rotate(7deg); }
+  .c { left: 118px; top: 228px; transform: rotate(4deg); }
+  .d { left: 268px; top: 200px; transform: rotate(-6deg); }
+  .e { left: 18px; top: 390px; transform: rotate(-3deg); width: 128px; height: 128px; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><span class="dot"></span>EriAIDesign</div>
+    <div class="kicker">UX/UI DESIGNER &amp; INDIE APP MAKER</div>
+    <h1>自分が困ったものだけ、<span>道具にしています。</span></h1>
+    <p>アイコンをつついて、投げて、ぷるぷるさせる。<br>UX診察で、散らかった画面を治してみて。</p>
+  </div>
+  <div class="pile">
+    <div class="ic a"><img src="../assets/icons/6766397787.webp" alt=""></div>
+    <div class="ic b"><img src="../assets/icons/6819986413.webp" alt=""></div>
+    <div class="ic c"><img src="../assets/icons/6839259859.webp" alt=""></div>
+    <div class="ic d"><img src="../assets/icons/6759777817.webp" alt=""></div>
+    <div class="ic e"><img src="../assets/icons/6805932115.webp" alt=""></div>
+  </div>
+</body>
+</html>
