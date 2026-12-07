@@ -2,8 +2,11 @@
 
 > Finds what is hard to use in an app or a product, and proposes the fix, in about 3 minutes.
 
-Eri (EriAIDesign) is a UX designer. The apps on this page are tools she designed and built solo, with AI. Freelance since 2012. Eight apps shipped.
+Eri (EriAIDesign) is a UX/UI designer who builds her own apps with AI. Each app started from a problem she had herself, and she designed and shipped it solo. Eight apps shipped.
 
+role: UX/UI designer & indie app maker
+location: Japan (JST)
+work_language: Japanese
 availability: from 2027-01, fully remote, short hours preferred
 
 The same facts are in the page as JSON-LD (Person and SoftwareApplication) and in the AI view of the language switch.
@@ -11,7 +14,7 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 ## Paths
 
 - [Play with the app icons](https://eriaidesign.github.io/play/#top): poke, drag, and fling the app icons
-- [UX Clinic](https://eriaidesign.github.io/play/#clinic): a toy diagnosis of messy UI, the same kind of pass Eri does on a real app or product in about 3 minutes
+- [UX Clinic](https://eriaidesign.github.io/play/#clinic): an interactive demo. Visitors find 6 UX issues in a mock checkout screen, with a timer and a chart.
 
 ## Skills
 
@@ -20,6 +23,8 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 - User flows
 - Design systems
 - Accessibility: contrast, tap targets, screen readers
+- Turning design judgment into specs and review rules an AI agent can follow
+- Restructuring a product's information so AI tools can read and work with it
 - Building with AI coding tools, from the idea through the App Store
 
 ## Apps
