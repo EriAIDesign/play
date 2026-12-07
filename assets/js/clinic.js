@@ -1,4 +1,4 @@
-import { onLang, t, tf, tr, trHtml } from './i18n.js?v=20261206d';
+import { onLang, t, tf, tr, trHtml } from './i18n.js?v=20261207c';
 
 const START_SCORE = 28;
 
