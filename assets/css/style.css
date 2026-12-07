@@ -578,7 +578,7 @@ html[data-lang="en"] .hero__en { display: block; }
 
 /* ---------- Skills ---------- */
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 24px; }
-@media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } }
 .stats div { padding: 18px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .stats dt { font-size: 0.8rem; color: var(--muted); font-weight: 700; }
 .stats dd { margin: 2px 0 0; font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
