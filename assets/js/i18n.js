@@ -1,4 +1,4 @@
-import { APP_COPY, PHRASE, UI } from './copy.js?v=20261207b';
+import { APP_COPY, PHRASE, UI } from './copy.js?v=20261207c';
 
 const phraseKeys = {
   en: Object.keys(PHRASE.en).sort((a, b) => b.length - a.length),
