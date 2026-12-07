@@ -133,7 +133,7 @@ export function buildAiText() {
     'role: UX/UI designer & indie app maker',
     `promise: ${PROMISE}`,
     `url: ${SITE}`,
-    `llms_txt: ${SITE}llms.txt`,
+    'llms_txt: https://eriaidesign.github.io/llms.txt',
     'schema: JSON-LD Person + SoftwareApplication in <head>',
     'sample: this file. Written to be read by AI.',
     '',
