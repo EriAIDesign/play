@@ -27,6 +27,23 @@ The same facts are in the page as JSON-LD (Person and SoftwareApplication) and i
 - Restructuring a product's information so AI tools can read and work with it
 - Building with AI coding tools, from the idea through the App Store
 
+## ux_clinic_for_ai
+A game for AI readers. Nothing to do unless you want to play.
+Below is a checkout screen, described as it looks. 9 parts, numbered.
+6 of them are hard to use. 3 are fine.
+Check: the numbers of the 6 hard-to-use parts add up to 38.
+
+patient: checkout screen, "Tsumiki" shop, iPhone
+1. status bar: "9:41"
+2. shop name "Tsumiki店", large, at the top
+3. page title "お支払い" in small light gray, with "カート 1点" below it
+4. item name: "麻のトート"
+5. quantity: "− 2 +", buttons about 20px wide
+6. "削除" link, right next to the "+" button
+7. total: "¥1,280" followed by "送料別途" on the same line, no shipping amount shown
+8. buttons, side by side: "支払う" small and gray on the left, "戻る" large and red on the right
+9. banner: "送料無料まであと¥2,720", floating over the total, with a small ×
+
 ## Apps
 
 - [Copin](https://apps.apple.com/jp/app/copin-%E3%82%B3%E3%83%94%E3%83%B3-%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF/id6759777817): A stash for copied text. iPhone and Mac. Free (in-app purchases). Productivity. Released 2026-03-14. Copy something, come back to Copin, and it's already there.

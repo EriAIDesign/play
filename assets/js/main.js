@@ -1,6 +1,6 @@
 import { initPlayground } from './playground.js';
 import { initClinic } from './clinic.js?v=20261206d';
-import { appFields, initI18n, onLang, t } from './i18n.js?v=20261207c';
+import { appFields, initI18n, onLang, t } from './i18n.js?v=20261207d';
 
 const apps = JSON.parse(document.getElementById('apps-data').textContent);
 const byId = new Map(apps.map((a) => [String(a.id), a]));
